@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffd166">
+<title>Matemática 1.º ano – Prepara o teste! (v2)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
+body{font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;color:#2b2d42;background:linear-gradient(180deg,#bde0fe 0%,#fff1c9 60%,#ffd6e0 100%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
+.screen{display:none;flex:1;min-height:0;flex-direction:column}
+.screen.on{display:flex}
+/* menu */
+.top{text-align:center;padding:10px 0 4px}
+.top h1{margin:0;font-size:26px;line-height:1.1}
+.top p{margin:4px 0 0;font-size:16px;color:#5c5f7a}
+.chips{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.chip{background:#fff;border-radius:999px;padding:6px 14px;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.menuScroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lv{position:relative;border-radius:24px;padding:10px 8px 8px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18);box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .08s}
+.lv:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.lv .ic{font-size:42px;line-height:1.1;text-shadow:none}
+.lv .nm{font-size:17px;line-height:1.15;text-align:center}
+.lv .st{font-size:20px;letter-spacing:2px;text-shadow:none;color:#fff}
+.lv .st i{font-style:normal;opacity:.45;filter:grayscale(1)}
+.lv .st i.f{opacity:1;filter:none}
+.lv .bs{font-size:12px;opacity:.95}
+.lv .num{position:absolute;top:8px;left:12px;background:rgba(255,255,255,.35);border-radius:50%;width:26px;height:26px;font-size:15px;display:flex;align-items:center;justify-content:center;text-shadow:none}
+.lv.wide{grid-column:1/3;flex-direction:row;gap:14px;min-height:92px;background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b);}
+.lv.wide .nm{font-size:21px}
+/* play */
+.hdr{display:flex;align-items:center;gap:8px;padding:8px 0 4px}
+.hb{background:#fff;border-radius:16px;min-width:48px;height:48px;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.hb.off{opacity:.45}
+.hdr .ttl{flex:1;text-align:center;font-size:16px;line-height:1.1}
+.stat{display:flex;gap:8px;justify-content:center;font-size:18px;margin:2px 0}
+.stat span{background:#fff;border-radius:999px;padding:4px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);min-width:70px;text-align:center}
+.prog{height:12px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden;margin:6px 2px}
+.prog>div{height:100%;width:0;background:linear-gradient(90deg,#06d6a0,#ffd166);border-radius:99px;transition:width .4s}
+#qarea{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.qcard{background:#fff;border-radius:26px;padding:12px 12px 14px;box-shadow:0 6px 0 rgba(0,0,0,.1);text-align:center;position:relative}
+.prow{display:flex;align-items:center;gap:8px;justify-content:center}
+.prompt{font-size:23px;line-height:1.2;flex:1}
+.say{background:#e0f2ff;border-radius:50%;width:48px;height:48px;font-size:24px;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.visual{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;max-width:260px;gap:2px}
+.grp span{font-size:44px;line-height:1.1;width:50px;text-align:center}
+.grp.sm span{font-size:26px;width:30px}
+.grp.md span{font-size:34px;width:40px;}
+.grp span.gone{opacity:.28;filter:grayscale(1);position:relative}
+.grp span.gone::after{content:"✖";position:absolute;left:0;right:0;top:0;font-size:.8em;color:#e63946;opacity:1;filter:none}
+.story{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.story .pl{font-size:36px;color:#e76f51}
+.eq{font-size:56px;line-height:1.1;letter-spacing:2px}
+.eq b{color:#e76f51;display:inline-block;min-width:1ch}
+.bigword{font-size:54px;color:#7b2cbf}
+.tf{display:grid;grid-template-columns:repeat(5,40px);grid-template-rows:repeat(2,40px);border:3px solid #457b9d;border-radius:6px;background:#fff}
+.tf div{border:1.5px solid #a8c5da;display:flex;align-items:center;justify-content:center}
+.tf div::after{content:"";width:26px;height:26px;border-radius:50%;background:transparent;transition:background .4s}
+.tf div.a::after{background:#1d84d8}
+.tf div.b::after{background:#ff9f1c}
+.tf div.x::after{background:#1d84d8;opacity:.25}
+.nl{display:flex;width:100%;max-width:440px}
+.nl div{flex:1;text-align:center;font-size:19px;position:relative;padding-top:12px}
+.nl div::before{content:"";position:absolute;top:0;left:50%;width:2px;height:10px;background:#333}
+.nl div::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#333;margin-top:0}
+.nl div.q{color:#e63946;font-size:24px}
+.nl div.hl{color:#1d84d8}
+.cmp{display:flex;align-items:center;justify-content:center;gap:14px;font-size:66px;line-height:1}
+.cmp .q{width:84px;height:84px;border:4px dashed #e76f51;border-radius:20px;color:#e76f51;font-size:56px;display:flex;align-items:center;justify-content:center}
+.tip{font-size:15px;color:#5c5f7a}
+.plot{display:flex;align-items:flex-end;justify-content:space-around;width:100%;max-width:400px;padding:0 6px;border-bottom:4px solid #7a5c3a;background:repeating-linear-gradient(0deg,rgba(214,180,120,.25) 0 22px,rgba(214,180,120,.5) 22px 24px)}
+.plot .col{display:flex;flex-direction:column-reverse;align-items:center;flex:1;padding-bottom:2px}
+.plot .dot{width:18px;height:18px;border-radius:50%;background:#5b4bd6;margin:2px 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.plabels{display:flex;justify-content:space-around;width:100%;max-width:400px;padding:0 6px;font-size:36px}
+.plabels span{flex:1;text-align:center}
+.leg{font-size:15px;color:#5c5f7a}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#5b4bd6;vertical-align:-2px}
+table.tbl{border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;width:100%;max-width:340px;border:3px solid #2a9d8f}
+.tbl th{background:#2a9d8f;color:#fff;font-size:15px;padding:5px}
+.tbl td{border-top:2px solid #cfe9e5;text-align:center;padding:3px 6px;height:48px}
+.tbl td.c{font-size:30px;width:90px;border-right:2px solid #cfe9e5}
+.tally{display:block;margin:0 auto}
+.bricks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:300px}
+.bricks span{font-size:38px;line-height:1.1}
+.opts{display:flex;gap:10px;justify-content:center}
+.opts.l-col{flex-direction:column}
+.opts.l-row2{display:grid;grid-template-columns:1fr 1fr}
+.opt{flex:1;min-height:82px;background:#fff;border-radius:22px;box-shadow:0 6px 0 #c9d6e3;border:3px solid #fff;display:flex;align-items:center;justify-content:center;padding:6px;transition:transform .08s}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 #c9d6e3}
+.opt .n{font-size:48px;color:#1d84d8}
+.opt .em{font-size:52px}
+.opt .sg{font-size:58px;color:#7b2cbf;line-height:1}
+.opt.ok{background:#d8f8e6;border-color:#06d6a0;box-shadow:0 6px 0 #05b384;animation:pop .5s}
+.opt.bad{background:#ffe9d6;border-color:#ff9f1c;box-shadow:0 6px 0 #e08400;animation:shake .45s}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.slots{display:flex;align-items:center;justify-content:center;gap:2px;font-size:30px}
+.slot{width:62px;height:70px;border:4px dashed #b8c4d6;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1d84d8;background:#f4f8ff}
+.slot.f{border:4px solid #06d6a0;background:#d8f8e6;animation:pop .4s}
+.tiles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tile{width:74px;height:86px;font-size:48px;border-radius:20px;background:#fff;color:#e76f51;box-shadow:0 6px 0 #c9d6e3}
+.tile:active{transform:translateY(4px)}
+.tile.used{visibility:hidden}
+.tile.bad{animation:shake .4s;background:#ffe9d6}
+#fb{min-height:64px;display:grid;grid-template-columns:44px 1fr;gap:6px 8px;align-items:center;padding:6px 2px 10px}
+#fb .mas{font-size:40px;line-height:1}
+#fb .bub{background:#fff;border-radius:18px;padding:8px 12px;font-size:18px;line-height:1.2;box-shadow:0 4px 0 rgba(0,0,0,.1);visibility:hidden}
+#fb.show .bub{visibility:visible;animation:pop .4s}
+#fb.good .bub{background:#d8f8e6}
+#fb.oops .bub{background:#fff1d6}
+#nextBtn{display:none;grid-column:1/3;background:#06d6a0;color:#fff;border-radius:20px;width:100%;height:60px;font-size:22px;box-shadow:0 5px 0 #05b384;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+#fb.show #nextBtn{display:block}
+#nextBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #05b384}
+.dice{display:inline-grid;grid-template-columns:repeat(3,1fr);width:74px;height:74px;padding:9px;gap:3px;border-radius:16px;background:#fff;border:3px solid #2b2d42}
+.dice i{border-radius:50%}.dice i.p{background:#2b2d42}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.row .sgq{width:62px;height:62px;border:4px dashed #e76f51;border-radius:16px;color:#e76f51;font-size:40px;display:flex;align-items:center;justify-content:center}
+.nlsvg{width:100%;max-width:420px;color:#2b2d42}
+.pw{width:190px;color:#2b2d42}
+.tf.sm{grid-template-columns:repeat(5,24px);grid-template-rows:repeat(2,24px);border-width:2px}
+.tf.sm div::after{width:15px;height:15px}
+.eq.s{font-size:36px;letter-spacing:0}
+.opts.l-seq{flex-wrap:wrap;gap:6px}
+.opts.l-seq .opt{flex:0 0 calc(20% - 6px);min-height:62px;padding:2px;border-radius:16px}
+.opts.l-seq .opt .em{font-size:34px}
+.dots{display:flex;gap:7px;justify-content:center;margin:6px 0 2px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c9d6e3;transition:transform .2s}
+.dots i.ok{background:#06d6a0;border-color:#06d6a0}
+.dots i.meh{background:#ffd166;border-color:#ffd166}
+.dots i.no{background:#ff9f1c;border-color:#ff9f1c}
+.dots i.cur{border-color:#ef476f;transform:scale(1.3)}
+.album{background:#fff;border-radius:22px;padding:10px 12px;margin-top:14px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.album h3{margin:0 0 6px;font-size:16px;text-align:center}
+.stks{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.stks span{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#f1f5fb;border:2px dashed #c9d6e3;color:#9aa5b8}
+.stks span.on{border:2px solid #ffd166;background:#fff8e1}
+.ready{background:#ffd166;border-radius:18px;padding:10px;text-align:center;margin-bottom:10px;font-size:16px}
+.newstk{font-size:64px;line-height:1;animation:starin .7s both}
+#fb.hintm #nextBtn{display:none}
+#fb.hintm .bub{background:#e8f4ff}
+/* end */
+#end{align-items:center;justify-content:center;text-align:center;gap:10px;padding:10px}
+#end h2{margin:0;font-size:34px}
+.bigstars{font-size:70px;letter-spacing:6px;line-height:1}
+.bigstars i{font-style:normal;display:inline-block;filter:grayscale(1);opacity:.3;transform:scale(.6)}
+.bigstars i.f{filter:none;opacity:1;animation:starin .6s both}
+@keyframes starin{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.4) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.sc{font-size:22px;background:#fff;border-radius:22px;padding:10px 20px;box-shadow:0 4px 0 rgba(0,0,0,.1);line-height:1.5}
+.btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin-top:6px}
+.btn{height:68px;border-radius:22px;font-size:22px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.g{background:#06d6a0}.btn.b{background:#1d84d8}.btn.o{background:#ff9f1c}
+.fall{position:fixed;top:-60px;font-size:30px;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.burst{position:fixed;pointer-events:none;z-index:50;font-size:34px;animation:burst .9s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+@media (max-height:700px){.prompt{font-size:20px}.grp span{font-size:36px;width:42px}.eq{font-size:46px}.opt{min-height:70px}.plot .dot{width:15px;height:15px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="menu" class="screen on">
+    <div class="top">
+      <h1>🧮 Matemática 1.º ano</h1>
+      <p>Treina para o teste! Escolhe um jogo 👇</p>
+      <div class="chips"><div class="chip">⭐ <span id="totStars">0</span>/27</div><div class="chip">🏆 <span id="totBest">0</span> pontos</div>
+      <button class="hb" id="mSnd" title="Sons">🔊</button><button class="hb" id="mVoz" title="Voz">🗣️</button></div>
+    </div>
+    <div class="menuScroll"><div class="grid" id="grid"></div></div>
+  </section>
+
+  <section id="play" class="screen">
+    <div class="hdr">
+      <button class="hb" id="back" aria-label="Menu">🏠</button>
+      <div class="ttl" id="ttl"></div>
+      <button class="hb" id="pSnd" aria-label="Sons">🔊</button>
+      <button class="hb" id="pVoz" aria-label="Voz">🗣️</button>
+    </div>
+    <div class="stat"><span>⭐ <b id="sc">0</b></span><span id="stk">🔥 0</span><span id="cnt">1/8</span></div>
+    <div class="dots" id="dots"></div>
+    <div id="qarea"></div>
+    <div id="fb"><div class="mas" id="mas">🦉</div><div class="bub" id="bub"></div><button id="nextBtn">Continuar ➡️</button></div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="mas" style="font-size:72px" id="endMas">🦉</div>
+    <h2 id="endT">Muito bem!</h2>
+    <div class="bigstars" id="endS"></div>
+    <div class="sc" id="endSc"></div>
+    <div class="btns">
+      <button class="btn g" id="eNext">Próximo jogo ➡️</button>
+      <button class="btn b" id="eAgain">🔄 Jogar outra vez</button>
+      <button class="btn o" id="eMenu">🏠 Menu</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- utilidades ---------- */
+var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var pick=function(a){return a[R(0,a.length-1)]};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a};
+var $=function(id){return document.getElementById(id)};
+var W=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez'];
+function wg(n,g){if(g==='f'){if(n===1)return 'uma';if(n===2)return 'duas'}return W[n]}
+function sample(arr,n){return shuffle(arr).slice(0,n)}
+function uniqNums(lo,hi,n){var a=[];for(var i=lo;i<=hi;i++)a.push(i);return sample(a,n)}
+
+/* ---------- guardar ---------- */
+var SKEY='mat1ano_v1';
+var save={lv:{},snd:true,voz:true};
+try{var raw=localStorage.getItem(SKEY);if(raw){var o=JSON.parse(raw);if(o&&o.lv)save=o}}catch(e){}
+function persist(){try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}}
+
+/* ---------- som (WebAudio) ---------- */
+var AC=null;
+function unlock(){
+  try{
+    if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}
+    if(AC.state!=='running'&&AC.resume)AC.resume();
+    var b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);
+  }catch(e){}
+}
+['touchstart','touchend','pointerdown','mousedown','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,{passive:true})});
+function tone(f,t0,d,type,vol,slide){
+  if(!AC||!save.snd)return;
+  if(AC.state!=='running'){try{AC.resume()}catch(e){}}
+  try{
+    var t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);
+  }catch(e){}
+}
+var SFX={
+  tap:function(){tone(660,0,.08,'triangle',.15)},
+  ok:function(){tone(523,0,.14,'triangle',.22);tone(659,.1,.14,'triangle',.22);tone(784,.2,.28,'triangle',.24);tone(1047,.2,.3,'sine',.1)},
+  bad:function(){tone(330,0,.22,'sine',.18,260);tone(262,.2,.32,'sine',.16,220)},
+  star:function(){tone(988,0,.15,'triangle',.2);tone(1319,.12,.3,'triangle',.2)},
+  win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.13,.22,'triangle',.24)});tone(1047,.55,.7,'triangle',.22);tone(784,.55,.7,'sine',.15);tone(659,.55,.7,'sine',.15)},
+  place:function(){tone(740,0,.1,'triangle',.18);tone(988,.08,.12,'triangle',.16)}
+};
+/* ---------- voz ---------- */
+var voice=null;
+function loadVoice(){
+  try{
+    var vs=speechSynthesis.getVoices()||[];
+    voice=vs.filter(function(v){return v.lang.replace('_','-').toLowerCase()==='pt-pt'})[0]||vs.filter(function(v){return v.lang.toLowerCase().indexOf('pt')===0})[0]||null;
+  }catch(e){}
+}
+if('speechSynthesis' in window){loadVoice();try{speechSynthesis.onvoiceschanged=loadVoice}catch(e){}}
+function say(t){
+  if(!save.voz||!t||!('speechSynthesis' in window))return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';if(voice)u.voice=voice;u.rate=.88;u.pitch=1.1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* ---------- efeitos ---------- */
+function confetti(n){
+  var em=['🎉','⭐','✨','🎈','🌟','💛','🧡'];
+  for(var i=0;i<n;i++){
+    var s=document.createElement('div');s.className='fall';s.textContent=pick(em);
+    s.style.left=R(0,95)+'vw';s.style.animationDuration=(1.8+Math.random()*1.8)+'s';s.style.animationDelay=(Math.random()*.6)+'s';s.style.fontSize=R(22,40)+'px';
+    document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},4500)})(s);
+  }
+}
+function burst(el){
+  var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(var i=0;i<8;i++){
+    var s=document.createElement('div');s.className='burst';s.textContent=pick(['⭐','✨','🌟']);
+    s.style.left=cx+'px';s.style.top=cy+'px';var a=Math.PI*2*i/8;
+    s.style.setProperty('--dx',Math.cos(a)*90+'px');s.style.setProperty('--dy',Math.sin(a)*90+'px');
+    document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},1000)})(s);
+  }
+}
+
+/* ---------- peças visuais ---------- */
+var OBJ=[
+ {e:'🍎',p:'maçãs',g:'f'},{e:'🎈',p:'balões',g:'m'},{e:'🌸',p:'flores',g:'f'},{e:'⭐',p:'estrelas',g:'f'},
+ {e:'🐟',p:'peixes',g:'m'},{e:'⚽',p:'bolas',g:'f'},{e:'🍦',p:'gelados',g:'m'},{e:'🐥',p:'pintainhos',g:'m'},
+ {e:'🍪',p:'bolachas',g:'f'},{e:'🚗',p:'carros',g:'m'},{e:'🍓',p:'morangos',g:'m'},{e:'🦋',p:'borboletas',g:'f'}
+];
+var NAMES=[{a:'O',n:'Nuno'},{a:'A',n:'Ana'},{a:'O',n:'João'},{a:'A',n:'Rita'},{a:'O',n:'Tomás'},{a:'A',n:'Marta'}];
+function grp(n,e,cls,gone){
+  var h='<div class="grp '+(cls||'')+'">';
+  for(var i=0;i<n;i++)h+='<span'+((gone&&i>=n-gone)?' class="gone"':'')+'>'+e+'</span>';
+  return h+'</div>';
+}
+function tenFrame(a,b,x,cls){ // a azul, b laranja, x = azuis "riscados" (subtração)
+  var h='<div class="tf '+(cls||'')+'">';
+  for(var i=0;i<10;i++){
+    var c='';
+    if(x){c=i<a-x?'a':(i<a?'x':'')}else{c=i<a?'a':(i<a+b?'b':'')}
+    h+='<div class="'+c+'"></div>';
+  }
+  return h+'</div>';
+}
+function numLine(blank,hl){
+  var h='<div class="nl">';
+  for(var i=0;i<=10;i++){h+='<div class="'+(i===blank?'q':(i===hl?'hl':''))+'">'+(i===blank?'?':i)+'</div>'}
+  return h+'</div>';
+}
+function tallySVG(n){
+  var g=Math.floor(n/5),r=n%5,w=g*52+r*11+6,h='<svg class="tally" width="'+w+'" height="38" viewBox="0 0 '+w+' 38" xmlns="http://www.w3.org/2000/svg"><g stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round">';
+  var x=4;
+  for(var i=0;i<g;i++){
+    for(var k=0;k<4;k++)h+='<line x1="'+(x+k*10)+'" y1="4" x2="'+(x+k*10)+'" y2="34"/>';
+    h+='<line x1="'+(x-3)+'" y1="28" x2="'+(x+40)+'" y2="9"/>';x+=52;
+  }
+  for(var j=0;j<r;j++){h+='<line x1="'+(x+j*11)+'" y1="4" x2="'+(x+j*11)+'" y2="34"/>'}
+  return h+'</g></svg>';
+}
+var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dice(n){var h='<span class="dice">';for(var i=0;i<9;i++)h+='<i'+(PIPS[n].indexOf(i)>=0?' class="p"':'')+'></i>';return h+'</span>'}
+function nlineSVG(o){ // reta numérica com saltos do sapo (ideia do jogo "Lagoa dos Números")
+  o=o||{};var start=o.start==null?null:o.start,n=o.n||0,dir=o.dir||1,miss=o.missing==null?null:o.missing;
+  var X=function(i){return 18+i*29.4};
+  var s='<svg class="nlsvg" viewBox="0 0 330 90" role="img" aria-label="reta numérica"><line x1="5" y1="56" x2="325" y2="56" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>';
+  for(var i=0;i<=10;i++){
+    s+='<line x1="'+X(i)+'" y1="49" x2="'+X(i)+'" y2="63" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>';
+    if(i===miss)s+='<rect x="'+(X(i)-12)+'" y="66" width="24" height="22" rx="7" fill="#ef476f"/><text x="'+X(i)+'" y="83" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">?</text>';
+    else{if(i===start)s+='<circle cx="'+X(i)+'" cy="77" r="11" fill="none" stroke="#ef476f" stroke-width="2.5"/>';s+='<text x="'+X(i)+'" y="82.5" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">'+i+'</text>'}
+  }
+  for(var k=0;k<n;k++){var a=X(start+dir*k),b=X(start+dir*(k+1));s+='<path d="M'+a+' 48 Q'+((a+b)/2)+' 10 '+b+' 48" fill="none" stroke="#ef476f" stroke-width="3" stroke-linecap="round"/>'}
+  if(start!==null&&n)s+='<text x="'+(X(start)-dir*9)+'" y="32" text-anchor="middle" font-size="17">🐸</text>';
+  return s+'</svg>';
+}
+function pw(w,a,b){ // esquema todo-partes
+  var c=function(x,y,v){var q=v==='?';return '<circle cx="'+x+'" cy="'+y+'" r="27" fill="'+(q?'#ef476f':'#fff')+'" stroke="'+(q?'#ef476f':'#1d84d8')+'" stroke-width="4"/><text x="'+x+'" y="'+(y+10)+'" text-anchor="middle" font-size="29" font-weight="800" fill="'+(q?'#fff':'currentColor')+'">'+v+'</text>'};
+  return '<svg class="pw" viewBox="0 0 200 190" role="img" aria-label="todo e partes"><path d="M100 48 L50 122 M100 48 L150 122" stroke="#1d84d8" stroke-width="6" stroke-linecap="round"/><text x="100" y="12" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">Todo</text>'+c(100,44,w)+c(50,128,a)+c(150,128,b)+'<text x="50" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">Parte</text><text x="150" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">Parte</text></svg>';
+}
+function sgOpts(a,b){return [['<','&lt;'],['=','='],['>','&gt;']].map(function(p){return {html:'<span class="sg">'+p[1]+'</span>',ok:p[0]===(a>b?'>':(a<b?'<':'='))}})}
+function sgSay(a,b){return a>b?W[a]+' é maior que '+W[b]:(a<b?W[a]+' é menor que '+W[b]:W[a]+' é igual a '+W[b])}
+function sgSym(a,b){return a>b?'&gt;':(a<b?'&lt;':'=')}
+function numOpts(ans,n,lo,hi){
+  n=n||3;lo=lo==null?0:lo;hi=hi==null?10:hi;
+  var s=[ans],near=shuffle([-2,-1,1,2,-3,3]).map(function(d){return ans+d}).filter(function(x){return x>=lo&&x<=hi});
+  for(var i=0;i<near.length&&s.length<n;i++)s.push(near[i]);
+  while(s.length<n){var v=R(lo,hi);if(s.indexOf(v)<0)s.push(v)}
+  return shuffle(s).map(function(v){return {html:'<span class="n">'+v+'</span>',ok:v===ans}});
+}
+function emOpts(list,ans){return list.map(function(e){return {html:'<span class="em">'+e+'</span>',ok:e===ans}})}
+
+/* ---------- geradores de perguntas ---------- */
+/* q = {prompt,speak,visual,opts,layout,ansText,ansSay,sig,reveal,type} */
+var G={};
+/* 1 – Identificação de quantidades */
+G[1]=function(){
+  var v=R(1,3),o=pick(OBJ),n,h;
+  if(v===1){
+    n=R(1,10);
+    return {sig:'1a'+n+o.e,prompt:'Quantos há?',speak:'Quantos há? Conta com cuidado.',visual:grp(n,o.e),opts:numOpts(n,3,1,10),ansText:'Quase! Há <b>'+n+'</b>',ansSay:'Há '+wg(n,o.g)+'.'};
+  }
+  if(v===2){
+    var N=R(2,9),others=uniqNums(1,10,3).filter(function(x){return x!==N}).slice(0,2);
+    var cs=shuffle([N,others[0],others[1]]);
+    return {sig:'1b'+N+cs.join(''),prompt:'Toca no grupo com '+N,speak:'Toca no grupo com '+W[N]+'.',visual:'',layout:'l-col',
+      opts:cs.map(function(c){return {html:grp(c,o.e,'sm'),ok:c===N}}),ansText:'Quase! É o grupo com <b>'+N+'</b> 💚',ansSay:'É o grupo com '+W[N]+'.'};
+  }
+  n=R(1,10);
+  return {sig:'1c'+n,prompt:'Quantas bolinhas há?',speak:'Quantas bolinhas há?',visual:tenFrame(n,0),opts:numOpts(n,3,1,10),ansText:'Quase! Há <b>'+n+'</b>',ansSay:'Há '+W[n]+'.'};
+};
+/* 2 – Números naturais até 10 */
+G[2]=function(){
+  var v=R(1,4),n;
+  if(v===1){
+    n=R(0,10);return {sig:'2a'+n,prompt:'Qual é este número?',speak:'Qual é o número '+W[n]+'?',visual:'<div class="bigword">'+W[n]+'</div>',opts:numOpts(n,3,0,10),ansText:'Quase! '+W[n]+' escreve-se <b>'+n+'</b>',ansSay:W[n]+' escreve-se '+n+'.'};
+  }
+  if(v===2){
+    if(Math.random()<.5){n=R(0,9);return {sig:'2b'+n,prompt:'Que número vem depois do '+n+'?',speak:'Que número vem depois do '+W[n]+'?',visual:numLine(n+1,n),opts:numOpts(n+1,3,0,10),ansText:'Quase! Depois do '+n+' vem o <b>'+(n+1)+'</b>',ansSay:'Depois do '+W[n]+' vem o '+W[n+1]+'.'}}
+    n=R(1,10);return {sig:'2c'+n,prompt:'Que número vem antes do '+n+'?',speak:'Que número vem antes do '+W[n]+'?',visual:numLine(n-1,n),opts:numOpts(n-1,3,0,10),ansText:'Quase! Antes do '+n+' vem o <b>'+(n-1)+'</b>',ansSay:'Antes do '+W[n]+' vem o '+W[n-1]+'.'};
+  }
+  if(v===3){
+    n=R(0,8);return {sig:'2d'+n,prompt:'Qual número está entre o '+n+' e o '+(n+2)+'?',speak:'Que número está entre o '+W[n]+' e o '+W[n+2]+'?',visual:numLine(n+1),opts:numOpts(n+1,3,0,10),ansText:'Quase! É o <b>'+(n+1)+'</b>',ansSay:'É o '+W[n+1]+'.'};
+  }
+  n=R(0,10);return {sig:'2e'+n,prompt:'Toca no número '+n,speak:'Toca no número '+W[n]+'.',visual:'',opts:numOpts(n,3,0,10),ansText:'Quase! Este é o <b>'+n+'</b>',ansSay:'Este é o '+W[n]+'.'};
+};
+/* 3 – Comparar e ordenar */
+G[3]=function(){
+  var v=R(1,5),a,b;
+  if(v===1){
+    var u=uniqNums(0,10,2),big=Math.random()<.5;a=u[0];b=u[1];var ans=big?Math.max(a,b):Math.min(a,b);
+    return {sig:'3a'+a+'-'+b+big,prompt:'Toca no número '+(big?'MAIOR':'MENOR'),speak:'Toca no número '+(big?'maior':'menor')+'.',visual:'',layout:'l-row',
+      opts:[a,b].map(function(x){return {html:'<span class="n">'+x+'</span>',ok:x===ans}}),ansText:'Quase! O '+(big?'maior':'menor')+' é o <b>'+ans+'</b>',ansSay:'O '+(big?'maior':'menor')+' é o '+W[ans]+'.'};
+  }
+  if(v===2||v===3){
+    if(Math.random()<.25){a=R(0,10);b=a}else{var u2=uniqNums(0,10,2);a=u2[0];b=u2[1]}
+    var s=a>b?'>':(a<b?'<':'='),say=a>b?W[a]+' é maior que '+W[b]:(a<b?W[a]+' é menor que '+W[b]:W[a]+' é igual a '+W[b]);
+    return {sig:'3b'+a+s+b,prompt:'Escolhe o sinal certo',speak:'Escolhe o sinal certo: maior, menor ou igual?',
+      visual:'<div class="cmp"><span>'+a+'</span><span class="q">?</span><span>'+b+'</span></div><div class="tip">🐊 A boca do jacaré abre para o número maior!</div>',
+      opts:[['<','&lt;'],['=','='],['>','&gt;']].map(function(p){return {html:'<span class="sg">'+p[1]+'</span>',ok:p[0]===s}}),
+      ansText:'Quase! '+a+' <b>'+(s==='>'?'&gt;':(s==='<'?'&lt;':'='))+'</b> '+b,ansSay:say+'.'};
+  }
+  if(v===4){
+    var o=pick(OBJ),u3=uniqNums(1,10,2),more=Math.random()<.5;a=u3[0];b=u3[1];var best=more?Math.max(a,b):Math.min(a,b);
+    return {sig:'3c'+a+'-'+b+more+o.e,prompt:'Qual grupo tem '+(more?'MAIS':'MENOS')+'?',speak:'Qual grupo tem '+(more?'mais':'menos')+'?',visual:'',layout:'l-row2',
+      opts:[a,b].map(function(c){return {html:grp(c,o.e,'sm'),ok:c===best}}),ansText:'Quase! É o grupo com <b>'+best+'</b> 💚',ansSay:'É o grupo com '+W[best]+'.'};
+  }
+  var nums=uniqNums(0,10,4),desc=Math.random()<.35,sorted=nums.slice().sort(function(x,y){return desc?y-x:x-y}),sg=desc?'&gt;':'&lt;';
+  return {sig:'3d'+sorted.join('')+desc,type:'order',sign:sg,prompt:desc?'Ordena do MAIOR para o MENOR':'Ordena do MENOR para o MAIOR',speak:desc?'Ordem decrescente: toca nos números do maior para o menor.':'Ordem crescente: toca nos números do menor para o maior.',nums:shuffle(nums),sorted:sorted,
+    hint:desc?'Começa pelo número maior.':'Começa pelo número mais pequeno.',
+    ansText:'A ordem certa é <b>'+sorted.join(' '+sg+' ')+'</b>',ansSay:'A ordem certa é '+sorted.map(function(x){return W[x]}).join(', ')+'.'};
+};
+/* 4 – Adição e subtração */
+function Qw(o){return (o.g==='m'?'Quantos ':'Quantas ')+o.p}
+G[4]=function(){
+  var v=R(1,4),o=pick(OBJ),nm=pick(NAMES),a,b,ans;
+  var f=function(n){return n+' '+(n===1?o.p.replace(/ões$/,'ão').replace(/res$/,'r').replace(/s$/,''):o.p)};
+  var fs=function(n){return wg(n,o.g)+' '+(n===1?o.p.replace(/ões$/,'ão').replace(/res$/,'r').replace(/s$/,''):o.p)};
+  if(v===1){
+    a=R(1,8);b=R(1,Math.min(9,10-a));ans=a+b;
+    return {sig:'4a'+a+'+'+b+o.e,prompt:nm.a+' '+nm.n+' tem '+f(a)+'. Recebeu mais '+f(b)+'. '+Qw(o)+' tem '+nm.a.toLowerCase()+' '+nm.n+' agora?',
+      speak:nm.a+' '+nm.n+' tem '+fs(a)+'. Recebeu mais '+fs(b)+'. '+Qw(o)+' tem '+nm.a.toLowerCase()+' '+nm.n+' agora?',
+      visual:'<div class="story">'+grp(a,o.e,'md')+'<span class="pl">＋</span>'+grp(b,o.e,'md')+'</div>',opts:numOpts(ans,3,0,10),ansText:'Quase! '+a+' + '+b+' = <b>'+ans+'</b>',ansSay:W[a]+' mais '+W[b]+' é igual a '+W[ans]+'.'};
+  }
+  if(v===2){
+    a=R(2,10);b=R(1,a-1);ans=a-b;
+    return {sig:'4b'+a+'-'+b+o.e,prompt:nm.a+' '+nm.n+' tinha '+f(a)+'. Deu '+b+' ao amigo. '+Qw(o)+' ficaram?',
+      speak:nm.a+' '+nm.n+' tinha '+fs(a)+'. Deu '+W[b]+' ao amigo. '+Qw(o)+' ficaram?',
+      visual:grp(a,o.e,'md',b),opts:numOpts(ans,3,0,10),ansText:'Quase! '+a+' − '+b+' = <b>'+ans+'</b>',ansSay:W[a]+' menos '+W[b]+' é igual a '+W[ans]+'.'};
+  }
+  if(v===3){
+    a=R(1,9);b=R(1,10-a);ans=a+b;
+    return {sig:'4c'+a+'+'+b,prompt:'Calcula',speak:'Calcula. '+W[a]+' mais '+W[b]+' é igual a quanto?',
+      visual:'<div class="eq">'+a+' + '+b+' = <b>?</b></div>'+tenFrame(a,b),opts:numOpts(ans,3,0,10),ansText:'Quase! '+a+' + '+b+' = <b>'+ans+'</b>',ansSay:W[a]+' mais '+W[b]+' é igual a '+W[ans]+'.'};
+  }
+  a=R(1,10);b=R(0,a);ans=a-b;
+  return {sig:'4d'+a+'-'+b,prompt:'Calcula',speak:'Calcula. '+W[a]+' menos '+W[b]+' é igual a quanto?',
+    visual:'<div class="eq">'+a+' − '+b+' = <b>?</b></div>'+(b>0?tenFrame(a,0,b):tenFrame(a,0)),opts:numOpts(ans,3,0,10),ansText:'Quase! '+a+' − '+b+' = <b>'+ans+'</b>',ansSay:W[a]+' menos '+W[b]+' é igual a '+W[ans]+'.'};
+};
+/* 5 – Sequências de repetição */
+var PSETS=[['⭐','🌙'],['🍎','🍌'],['🔴','🔵'],['🐶','🐱'],['🌸','🍀'],['✏️','🧽'],['🔺','🟦'],['🚗','🚲'],['🐸','🦋'],['☀️','☁️'],['🧁','🍓'],['🐟','🐙']];
+G[5]=function(){
+  var ps=shuffle(pick(PSETS)),third=pick(pick(PSETS.filter(function(p){return p!==ps})));
+  while(ps.indexOf(third)>=0)third=pick(pick(PSETS));
+  var map={A:ps[0],B:ps[1],C:third};
+  var unitS=pick(['AB','AB','AAB','ABB','ABC','AABB']),ul=unitS.length;
+  var full='';for(var i=0;i<4;i++)full+=unitS;
+  var variant=R(1,4);
+  var used=[];unitS.split('').forEach(function(c){if(used.indexOf(map[c])<0)used.push(map[c])});
+  function seqHTML(arr,blank){var h='<div class="grp md" style="max-width:360px">';arr.forEach(function(c,i){h+=(i===blank)?'<span style="border:3px dashed #e76f51;border-radius:12px;color:#e76f51;font-size:30px;width:44px">?</span>':'<span>'+map[c]+'</span>'});return h+'</div>'}
+  if(variant<=2){
+    var len=Math.min(9,R(2*ul,3*ul-1)),shown=full.slice(0,len).split(''),ans=map[full[len]];
+    var opts=used.slice();while(opts.length<3){var x=pick(pick(PSETS));if(opts.indexOf(x)<0)opts.push(x)}
+    shown.push('?');
+    return {sig:'5a'+unitS+len+ps.join(''),prompt:'O que vem a seguir?',speak:'Olha para a sequência. O que vem a seguir?',visual:seqHTML(shown,shown.length-1),opts:emOpts(shuffle(opts),ans),ansText:'Quase! Vem <span style="font-size:1.4em">'+ans+'</span>',ansSay:'Vem este, que faz parte do grupo que se repete.'};
+  }
+  if(variant===3){
+    var total=Math.min(9,Math.max(2*ul+1,6)),arr=full.slice(0,total).split(''),k=R(ul,total-2);
+    if(unitS==='AABB'&&total<9){}
+    var ans2=map[arr[k]],opts2=used.slice();while(opts2.length<3){var y=pick(pick(PSETS));if(opts2.indexOf(y)<0)opts2.push(y)}
+    return {sig:'5b'+unitS+k+ps.join(''),prompt:'O que falta?',speak:'Olha para a sequência. O que falta?',visual:seqHTML(arr,k),opts:emOpts(shuffle(opts2),ans2),ansText:'Quase! Falta <span style="font-size:1.4em">'+ans2+'</span>',ansSay:'Falta este, para continuar a repetição.'};
+  }
+  // grupo de repetição
+  var total2=Math.min(9,2*ul+2),arr2=full.slice(0,total2),cands=['AB','BA','AAB','ABB','ABC','AABB','AA','BB','ABA'].filter(function(s){if(s===unitS)return false;if(s.indexOf('C')>=0&&unitS.indexOf('C')<0)return false;var rep='';for(var q=0;q<12;q++)rep+=s;return rep.indexOf(arr2)!==0});
+  var ds=sample(cands,2),all=shuffle([unitS].concat(ds));
+  return {sig:'5c'+unitS+ps.join(''),prompt:'Qual é o grupo que se repete?',speak:'Olha para a sequência. Qual é o grupo que se repete?',visual:seqHTML(arr2.split(''),-1),layout:'l-col',
+    opts:all.map(function(s){var h='<div class="grp md" style="max-width:300px">';s.split('').forEach(function(c){h+='<span>'+map[c]+'</span>'});return {html:h+'</div>',ok:s===unitS}}),
+    ansText:'Quase! O grupo que se repete é o <b>verde</b> 💚',ansSay:'O grupo que se repete é o verde.'};
+};
+/* 6 – Gráfico de pontos */
+var TOYS=[['⚽','a bola'],['🎈','o balão'],['🚲','a bicicleta'],['🧸','o ursinho'],['🪁','o papagaio'],['🎨','a pintura']];
+G[6]=function(){
+  var nCat=R(3,4),toys=sample(TOYS,nCat),cs=uniqNums(1,8,nCat);
+  var mx=Math.max.apply(null,cs);
+  var h='<div style="font-size:15px;color:#5c5f7a">Brincadeiras preferidas da turma</div><div class="plot" style="height:'+(mx*24+6)+'px">';
+  cs.forEach(function(c){h+='<div class="col">';for(var i=0;i<c;i++)h+='<div class="dot"></div>';h+='</div>'});
+  h+='</div><div class="plabels">'+toys.map(function(t){return '<span>'+t[0]+'</span>'}).join('')+'</div><div class="leg"><i></i> = 1 aluno</div>';
+  var v=R(1,3),idx=R(0,nCat-1);
+  if(v===1){
+    var ans=cs[idx];
+    return {sig:'6a'+cs.join('')+idx,prompt:'Quantos alunos escolheram '+toys[idx][0]+'?',speak:'Quantos alunos escolheram '+toys[idx][1]+'? Conta os pontos.',visual:h,opts:numOpts(ans,3,0,10),ansText:'Quase! São <b>'+ans+'</b> alunos',ansSay:'São '+W[ans]+' alunos.'};
+  }
+  var most=v===2,bi=cs.indexOf(most?mx:Math.min.apply(null,cs));
+  return {sig:'6b'+cs.join('')+most,prompt:most?'Qual é a PREFERIDA? (mais pontos)':'Qual é a MENOS escolhida? (menos pontos)',speak:most?'Qual é a brincadeira preferida? É a que tem mais pontos.':'Qual foi a brincadeira menos escolhida? É a que tem menos pontos.',visual:h,
+    opts:emOpts(toys.map(function(t){return t[0]}),toys[bi][0]),layout:'l-row',ansText:'Quase! É a coluna com '+(most?'mais':'menos')+' pontos: <span style="font-size:1.4em">'+toys[bi][0]+'</span>',ansSay:'É a coluna com '+(most?'mais':'menos')+' pontos.'};
+};
+/* 7 – Tabelas de contagem */
+var COLS=['🟦','🟨','🟩','🟥','🟪'];
+G[7]=function(){
+  var nCat=R(3,4),cols=sample(COLS,nCat),v=R(1,3);
+  var hint='<div class="leg">Cada risco vale 1. Este símbolo vale 5: '+tallySVG(5).replace('class="tally"','class="tally" style="display:inline-block;vertical-align:middle;transform:scale(.6);transform-origin:left center;margin-right:-30px"')+'</div>';
+  if(v===1||v===2){
+    var cs=uniqNums(1,8,nCat);
+    var t='<table class="tbl"><tr><th>Cor</th><th>Contagem</th></tr>';
+    cols.forEach(function(c,i){t+='<tr><td class="c">'+c+'</td><td>'+tallySVG(cs[i])+'</td></tr>'});t+='</table>';
+    if(v===1){
+      var idx=R(0,nCat-1),ans=cs[idx];
+      return {sig:'7a'+cs.join('')+idx,prompt:'Quantos há de '+cols[idx]+'?',speak:'Olha para a tabela de contagem. Quantos quadrados desta cor há?',visual:t+hint,opts:numOpts(ans,3,0,10),ansText:'Quase! Há <b>'+ans+'</b>',ansSay:'Há '+W[ans]+'.'};
+    }
+    var most=Math.random()<.5,ext=most?Math.max.apply(null,cs):Math.min.apply(null,cs),bi=cs.indexOf(ext);
+    return {sig:'7c'+cs.join('')+most,prompt:'Que cor tem '+(most?'MAIS':'MENOS')+'?',speak:'Olha para a tabela. Que cor tem '+(most?'mais':'menos')+' riscos?',visual:t,layout:'l-row',opts:emOpts(cols,cols[bi]),ansText:'Quase! É a cor com '+(most?'mais':'menos')+' riscos: <span style="font-size:1.4em">'+cols[bi]+'</span>',ansSay:'É a cor com '+(most?'mais':'menos')+' riscos.'};
+  }
+  // contar blocos e escolher a contagem certa
+  var cnt=[],tot=0;for(var i=0;i<nCat;i++){var mxc=Math.min(5,10-tot-(nCat-i-1));var c=R(1,Math.max(1,mxc));cnt.push(c);tot+=c}
+  var bricks=[];cols.forEach(function(c,i){for(var k=0;k<cnt[i];k++)bricks.push(c)});bricks=shuffle(bricks);
+  var idx2=R(0,nCat-1),ans2=cnt[idx2],alts=numOpts(ans2,3,1,10);
+  var vis='<div class="bricks">'+bricks.map(function(b){return '<span>'+b+'</span>'}).join('')+'</div>';
+  var ns=[ans2],pool=shuffle([1,2,3,4,5,6,7,8,9,10].filter(function(x){return x!==ans2}));ns.push(pool[0],pool[1]);ns=shuffle(ns);
+  return {sig:'7b'+cnt.join('')+idx2+bricks.join(''),prompt:'Qual é a contagem de '+cols[idx2]+'?',speak:'Conta os quadrados desta cor. Qual é a contagem certa?',visual:vis,layout:'l-col',
+    opts:ns.map(function(n){return {html:tallySVG(n),ok:n===ans2}}),ansText:'Quase! São <b>'+ans2+'</b>: a contagem certa é a verde 💚',ansSay:'São '+W[ans2]+'. A contagem certa é a verde.'};
+};
+/* 8 – Amigos do 10 */
+G[8]=function(){
+  var v=R(1,4),k=R(1,9),ans=10-k;
+  var rev=function(){var cells=document.querySelectorAll('#qarea .tf div');var n=0;for(var i=0;i<cells.length;i++){if(!/\b(a|b)\b/.test(cells[i].className)){cells[i].className='b';n++}}};
+  if(v===1){
+    return {sig:'8a'+k,prompt:'Quantos faltam para fazer 10?',speak:'Quantos faltam para fazer dez?',visual:tenFrame(k,0),opts:numOpts(ans,3,0,10),ansText:'Quase! Faltam <b>'+ans+'</b>',ansSay:'Faltam '+W[ans]+'.',reveal:rev};
+  }
+  if(v===2){
+    return {sig:'8b'+k,prompt:'Completa para chegar a 10',speak:W[k]+' mais quanto é igual a dez?',visual:'<div class="eq">'+k+' + <b>?</b> = 10</div>'+tenFrame(k,0),opts:numOpts(ans,3,0,10),ansText:'Quase! '+k+' + <b>'+ans+'</b> = 10',ansSay:W[k]+' mais '+W[ans]+' é igual a dez.',reveal:rev};
+  }
+  if(v===3){
+    return {sig:'8c'+k,prompt:'Quem é o amigo do '+k+' para fazer 10?',speak:'Quem é o amigo do '+W[k]+' para fazer dez?',visual:'<div class="eq">'+k+' + ? = 10</div>',opts:numOpts(ans,3,0,10),ansText:'Quase! O amigo do '+k+' é o <b>'+ans+'</b>',ansSay:'O amigo do '+W[k]+' é o '+W[ans]+'.'};
+  }
+  var good=R(1,9),gs=[good,10-good],others=[],tries=0;
+  while(others.length<2&&tries<50){tries++;var x=R(1,9),y=R(1,9);if(x+y!==10&&!others.some(function(o){return o[0]===x&&o[1]===y})&&!(x===good&&y===10-good))others.push([x,y])}
+  var all=shuffle([gs].concat(others));
+  return {sig:'8d'+good+others.join(''),prompt:'Qual conta dá 10?',speak:'Qual destas contas dá dez?',visual:'',layout:'l-col',
+    opts:all.map(function(p){return {html:'<span class="n" style="color:#2a9d8f">'+p[0]+' + '+p[1]+'</span>',ok:p[0]+p[1]===10}}),ansText:'Quase! A conta que dá 10 é a verde 💚',ansSay:'A conta que dá dez é a verde.'};
+};
+/* ===== exercícios extra (inspirados no jogo "Lagoa dos Números") ===== */
+var X={};
+X[1]=[
+ function(){var a=R(1,6),b=R(1,4),t=a+b;return {sig:'1d'+a+b,prompt:'Quantas pintas há ao todo?',speak:'Quantas pintas há nos dois dados, ao todo?',visual:'<div class="row">'+dice(a)+dice(b)+'</div>',opts:numOpts(t,3,2,10),ansText:'Quase! Há <b>'+t+'</b> pintas',ansSay:'Há '+wg(t,'f')+' pintas.',hint:'Conta as pintas dos dois dados, uma de cada vez.'}},
+ function(){var n=R(2,9),o=[n],c=shuffle([n-2,n-1,n+1,n+2].filter(function(v){return v>=1&&v<=10}));o.push(c[0],c[1]);o=shuffle(o);
+   return {sig:'1e'+n+o.join(''),prompt:'Qual moldura mostra o '+n+'?',speak:'Qual moldura mostra o número '+W[n]+'?',visual:'',layout:'l-col',opts:o.map(function(v){return {html:tenFrame(v,0,0,'sm'),ok:v===n}}),ansText:'Quase! É a moldura verde 💚',ansSay:'É a moldura verde, com '+W[n]+' bolinhas.',hint:'A linha de cima cheia vale 5. Depois conta as de baixo.'}}
+];
+X[2]=[
+ function(){var m=R(1,9);return {sig:'2f'+m,prompt:'Que número falta na reta?',speak:'Que número falta na reta numérica?',visual:nlineSVG({missing:m}),opts:numOpts(m,3,0,10),ansText:'Quase! Falta o <b>'+m+'</b>',ansSay:'Falta o '+W[m]+'.',hint:'Conta desde o zero até ao ponto de interrogação.'}},
+ function(){var a=[0,2,4,6,8,10],m=R(1,5),ans=a[m];return {sig:'2g'+m,prompt:'O sapo salta de 2 em 2. Que número falta?',speak:'O sapo salta de dois em dois. Que número falta?',visual:'<div class="eq s">'+a.map(function(v,i){return i===m?'<b>?</b>':v}).join(' → ')+'</div>'+nlineSVG({start:0,n:0}),opts:numOpts(ans,3,0,10),ansText:'Quase! Falta o <b>'+ans+'</b>',ansSay:'Falta o '+W[ans]+'.',hint:'Soma 2 ao número anterior: zero, dois, quatro…'}}
+];
+X[3]=[
+ function(){var a=R(1,6),b=Math.random()<.25?a:R(1,6);return {sig:'3e'+a+'-'+b,prompt:'Conta as pintas. Que sinal fica no meio?',speak:'Conta as pintas dos dois dados. Que sinal fica no meio: maior, menor ou igual?',visual:'<div class="row">'+dice(a)+'<span class="sgq">?</span>'+dice(b)+'</div>',opts:sgOpts(a,b),ansText:'Quase! '+a+' <b>'+sgSym(a,b)+'</b> '+b,ansSay:sgSay(a,b)+'.',hint:'O jacaré abre a boca para o lado que tem mais pintas.'}},
+ function(){var n=R(2,8),gt=Math.random()<.5,c=gt?R(n+1,10):R(0,n-1),w=sample(gt?(function(){var r=[];for(var i=0;i<=n;i++)r.push(i);return r})():(function(){var r=[];for(var i=n;i<=10;i++)r.push(i);return r})(),2);
+   var o=shuffle([c].concat(w));return {sig:'3f'+n+gt+c,prompt:'Que número torna a frase verdadeira?',speak:'Que número é '+(gt?'maior':'menor')+' do que '+W[n]+'?',visual:'<div class="eq">? '+(gt?'&gt;':'&lt;')+' '+n+'</div>',opts:o.map(function(v){return {html:'<span class="n">'+v+'</span>',ok:v===c}}),ansText:'Quase! '+c+' '+(gt?'&gt;':'&lt;')+' '+n+' 💚',ansSay:W[c]+' é '+(gt?'maior':'menor')+' do que '+W[n]+'.',hint:'Procura um número '+(gt?'maior':'menor')+' do que '+n+'.'}}
+];
+X[4]=[
+ function(){var a=R(1,7),b=R(1,Math.min(4,10-a)),t=a+b;return {sig:'4e'+a+'+'+b,prompt:'Calcula com a reta',speak:'Quanto é '+W[a]+' mais '+W[b]+'? Usa a reta numérica.',visual:nlineSVG({start:a,n:b,dir:1})+'<div class="eq s">'+a+' + '+b+' = <b>?</b></div>',opts:numOpts(t,3,0,10),ansText:'Quase! '+a+' + '+b+' = <b>'+t+'</b>',ansSay:W[a]+' mais '+W[b]+' é igual a '+W[t]+'.',hint:'Começa no '+a+' e dá '+b+(b>1?' saltos':' salto')+' para a frente.'}},
+ function(){var a=R(3,10),b=R(1,Math.min(4,a)),t=a-b;return {sig:'4f'+a+'-'+b,prompt:'Calcula com a reta',speak:'Quanto é '+W[a]+' menos '+W[b]+'? Usa a reta numérica.',visual:nlineSVG({start:a,n:b,dir:-1})+'<div class="eq s">'+a+' − '+b+' = <b>?</b></div>',opts:numOpts(t,3,0,10),ansText:'Quase! '+a+' − '+b+' = <b>'+t+'</b>',ansSay:W[a]+' menos '+W[b]+' é igual a '+W[t]+'.',hint:'Começa no '+a+' e dá '+b+(b>1?' saltos':' salto')+' para trás.'}},
+ function(){var a=R(1,6),b=R(1,Math.min(5,10-a)),w=a+b;if(Math.random()<.5)return {sig:'4g'+a+'+'+b,prompt:'Junta as duas partes. Qual é o todo?',speak:'Junta as duas partes. Qual é o todo?',visual:pw('?',a,b),opts:numOpts(w,3,0,10),ansText:'Quase! O todo é <b>'+w+'</b>',ansSay:W[a]+' mais '+W[b]+' é igual a '+W[w]+'.',hint:'O todo é as duas partes juntas.'};
+   return {sig:'4h'+w+'-'+a,prompt:'Qual é a parte que falta?',speak:'O todo é '+W[w]+'. Uma parte é '+W[a]+'. Qual é a outra parte?',visual:pw(w,a,'?'),opts:numOpts(b,3,0,10),ansText:'Quase! Falta <b>'+b+'</b>',ansSay:W[w]+' menos '+W[a]+' é igual a '+W[b]+'.',hint:'Tira '+a+' ao '+w+'.'}},
+ function(){var t=R(3,10),a=R(1,t-1),b=t-a;return {sig:'4i'+a+'+'+t,prompt:'Que número está escondido?',speak:W[a]+' mais quanto é igual a '+W[t]+'?',visual:'<div class="eq">'+a+' + <b>?</b> = '+t+'</div>',opts:numOpts(b,3,0,10),ansText:'Quase! '+a+' + <b>'+b+'</b> = '+t,ansSay:W[a]+' mais '+W[b]+' é igual a '+W[t]+'.',hint:'Começa no '+a+' e conta até ao '+t+'. Quantos saltos deste?'}},
+ function(){var o=pick(OBJ),nm=pick(NAMES),add=Math.random()<.5,a,b,opts;
+   if(add){a=R(2,6);b=R(1,Math.min(4,10-a));opts=[[a+' + '+b,1],[Math.max(a,b)+' − '+Math.min(a,b),0],[a+' + '+(b+1),0]]}
+   else{a=R(3,7);b=R(1,Math.min(a-1,10-a));opts=[[a+' − '+b,1],[a+' + '+b,0],[a+' − '+(b+1),0]]}
+   var txt=add?nm.a+' '+nm.n+' tem '+a+' '+o.p+' e recebeu mais '+b+'.':nm.a+' '+nm.n+' tinha '+a+' '+o.p+' e deu '+b+'.';
+   var stx=add?nm.a+' '+nm.n+' tem '+wg(a,o.g)+' '+o.p+' e recebeu mais '+wg(b,o.g)+'.':nm.a+' '+nm.n+' tinha '+wg(a,o.g)+' '+o.p+' e deu '+wg(b,o.g)+'.';
+   return {sig:'4j'+a+(add?'+':'-')+b+o.e,prompt:txt+' Qual é a conta certa?',speak:stx+' Qual é a conta certa?',visual:add?'<div class="story">'+grp(a,o.e,'sm')+'<span class="pl">＋</span>'+grp(b,o.e,'sm')+'</div>':grp(a,o.e,'sm',b),layout:'l-col',
+     opts:shuffle(opts).map(function(x){return {html:'<span class="n" style="font-size:40px">'+x[0]+'</span>',ok:!!x[1]}}),ansText:'Quase! A conta certa é <b>'+opts[0][0]+'</b>',ansSay:'A conta certa é '+opts[0][0].replace('+','mais').replace('−','menos')+'.',hint:add?'Quando juntamos, usamos o sinal de mais.':'Quando tiramos, usamos o sinal de menos.'}}
+];
+X[5]=[
+ function(){var three=Math.random()<.3,ps=shuffle(pick(PSETS)),u=three?[ps[0],ps[1],pick(PSETS.filter(function(p){return p.indexOf(ps[0])<0})) [0]]:[ps[0],ps[1]];
+   var L=three?9:8,i=R(2,L-2),seq=[];for(var k=0;k<L;k++)seq.push(u[k%u.length]);
+   var others=u.filter(function(e){return e!==seq[i]});seq[i]=pick(others);
+   return {sig:'5d'+seq.join(''),prompt:'Toca na figura intrusa',speak:'Há uma figura no sítio errado. Toca na figura intrusa.',visual:'',layout:'l-seq',
+     opts:seq.map(function(e,k){return {html:'<span class="em">'+e+'</span>',ok:k===i}}),ansText:'Quase! A intrusa é a verde 💚',ansSay:'A figura intrusa é a verde.',hint:'Diz a sequência em voz alta. Onde é que ela se estraga?'}}
+];
+function plotHTML(toys,cs){var mx=Math.max.apply(null,cs),h='<div style="font-size:15px;color:#5c5f7a">Brincadeiras preferidas da turma</div><div class="plot" style="height:'+(mx*24+6)+'px">';
+  cs.forEach(function(c){h+='<div class="col">';for(var i=0;i<c;i++)h+='<div class="dot"></div>';h+='</div>'});
+  return h+'</div><div class="plabels">'+toys.map(function(t){return '<span>'+t[0]+'</span>'}).join('')+'</div><div class="leg"><i></i> = 1 aluno</div>'}
+X[6]=[
+ function(){var toys=sample(TOYS,3),cs;do{cs=uniqNums(1,5,3)}while(cs[0]+cs[1]+cs[2]>10);var t=cs[0]+cs[1]+cs[2];
+   return {sig:'6t'+cs.join(''),prompt:'Quantos alunos votaram ao todo?',speak:'Quantos alunos votaram ao todo? Conta todos os pontos.',visual:plotHTML(toys,cs),opts:numOpts(t,3,3,10),ansText:'Quase! São <b>'+t+'</b> alunos',ansSay:'São '+W[t]+' alunos.',hint:'Conta todos os pontos do gráfico, coluna a coluna.'}},
+ function(){var toys=sample(TOYS,3),cs;do{cs=uniqNums(1,6,3)}while(cs[0]+cs[1]>10);var t=cs[0]+cs[1];
+   return {sig:'6j'+cs.join(''),prompt:'Quantos escolheram '+toys[0][0]+' e '+toys[1][0]+' juntos?',speak:'Quantos alunos escolheram '+toys[0][1]+' e '+toys[1][1]+', juntos?',visual:plotHTML(toys,cs),opts:numOpts(t,3,2,10),ansText:'Quase! '+cs[0]+' + '+cs[1]+' = <b>'+t+'</b>',ansSay:W[cs[0]]+' mais '+W[cs[1]]+' é igual a '+W[t]+'.',hint:'Conta os pontos das duas colunas e junta.'}}
+];
+X[7]=[
+ function(){var n=R(1,10);return {sig:'7d'+n,prompt:'Que número mostra esta contagem?',speak:'Que número mostra esta contagem?',visual:'<div style="transform:scale(1.4);margin:10px 0">'+tallySVG(n)+'</div>',opts:numOpts(n,3,1,10),ansText:'Quase! São <b>'+n+'</b>',ansSay:'São '+W[n]+'.',hint:'O grupo riscado vale 5. Depois conta os riscos soltos.'}}
+];
+X[8]=[
+ function(){return X[8][1]()},
+ function(){var n=R(1,9),t=10-n;return {sig:'8e'+n,prompt:'Quanto é 10 − '+n+'?',speak:'Quanto é dez menos '+W[n]+'?',visual:tenFrame(10,0,n)+'<div class="eq s">10 − '+n+' = <b>?</b></div>',opts:numOpts(t,3,0,10),ansText:'Quase! 10 − '+n+' = <b>'+t+'</b>',ansSay:'Dez menos '+W[n]+' é igual a '+W[t]+'.',hint:'Conta as bolinhas que não estão riscadas.'}},
+ function(){return {sig:'8f',prompt:'Quantas unidades tem uma dezena?',speak:'Quantas unidades tem uma dezena?',visual:tenFrame(10,0),opts:[1,5,10].map(function(v){return {html:'<span class="n">'+v+'</span>',ok:v===10}}),ansText:'Quase! Uma dezena tem <b>10</b> unidades',ansSay:'Uma dezena tem dez unidades.',hint:'Uma dezena é uma moldura cheia.'}}
+];
+var HINTS={1:'Conta devagar, um de cada vez, com o dedo.',2:'Conta em voz alta desde o zero.',3:'O jacaré abre a boca para o número maior.',4:'Usa os dedos ou conta os desenhos.',5:'Diz a sequência em voz alta e descobre o grupo que se repete.',6:'Cada ponto é um aluno. Conta os pontos de cada coluna.',7:'Cada risco vale 1. O grupo riscado vale 5.',8:'Os amigos do 10 juntos fazem sempre 10. Conta os espaços vazios.'};
+[1,2,3,4,5,6,7,8].forEach(function(l){var base=G[l];G[l]=function(){var pb=(l===5||l===7)?.75:.6;var q=(Math.random()<pb||!X[l])?base():pick(X[l])();q.lv=l;if(!q.hint)q.hint=HINTS[l];return q}});
+var MIX=function(){return G[R(1,8)]()};
+G.mix=MIX;
+var STK={1:'🍉',2:'🦆',3:'🐊',4:'🚀',5:'🌈',6:'🦄',7:'🦊',8:'🐙',mix:'🏆'};
+
+var LEVELS=[
+ {id:1,ic:'🍎',nm:'Quantidades',col:'#ef476f',big:'Identificação de quantidades'},
+ {id:2,ic:'🔟',nm:'Números até 10',col:'#f78c1f',big:'Números até 10'},
+ {id:3,ic:'🐊',nm:'Maior, menor, igual',col:'#2a9d8f',big:'Comparar e ordenar'},
+ {id:4,ic:'➕',nm:'Somar e subtrair',col:'#1d84d8',big:'Adição e subtração'},
+ {id:5,ic:'🔁',nm:'Sequências',col:'#8e6bd8',big:'Sequências de repetição'},
+ {id:6,ic:'🔵',nm:'Gráfico de pontos',col:'#e5589b',big:'Gráfico de pontos'},
+ {id:7,ic:'📝',nm:'Tabelas de contagem',col:'#3fa34d',big:'Tabelas de contagem'},
+ {id:8,ic:'🤝',nm:'Amigos do 10',col:'#e76f51',big:'Amigos do 10'}
+];
+var MIXL={id:'mix',nm:'Desafio do Teste',big:'Desafio do Teste'};
+function lvInfo(id){return id==='mix'?MIXL:LEVELS[id-1]}
+
+/* ---------- estado ---------- */
+var S={lvl:null,i:0,N:8,score:0,streak:0,best:0,ok:0,q:null,locked:false,used:{},mistake:false,fill:0,done:false,res:[]};
+function sget(id){return save.lv[id]||(save.lv[id]={best:0,stars:0})}
+function starsFor(c,N){var r=c/N;return r>=.95?3:(r>=.7?2:(r>=.45?1:0))}
+
+/* ---------- menu ---------- */
+function renderMenu(){
+  var h='',ts=0,tb=0;
+  LEVELS.forEach(function(L){
+    var d=sget(L.id);ts+=d.stars;tb+=d.best;
+    h+='<button class="lv" style="background:'+L.col+'" data-l="'+L.id+'"><span class="num">'+L.id+'</span><span class="ic">'+L.ic+'</span><span class="nm">'+L.nm+'</span><span class="st">'+starsHTML(d.stars)+'</span><span class="bs">'+(d.best?'Melhor: '+d.best:'Ainda não jogaste')+'</span></button>';
+  });
+  var m=sget('mix');ts+=m.stars;tb+=m.best;
+  h+='<button class="lv wide" data-l="mix"><span class="ic">🏆</span><span style="display:flex;flex-direction:column;align-items:center"><span class="nm">Desafio do Teste</span><span class="nm" style="font-size:13px">10 perguntas misturadas</span><span class="st">'+starsHTML(m.stars)+'</span><span class="bs">'+(m.best?'Melhor: '+m.best:'')+'</span></span></button>';
+  var ready=LEVELS.every(function(L){return sget(L.id).stars>=2});
+  h=(ready?'<div class="ready" style="grid-column:1/3">🏆 Já tens 2 estrelas em todos os jogos. Estás pronto para o teste!</div>':'')+h;
+  h+='<div class="album" style="grid-column:1/3"><h3>Os teus autocolantes</h3><div class="stks">'+LEVELS.concat([MIXL]).map(function(L){var on=sget(L.id).stars>0;return '<span class="'+(on?'on':'')+'">'+(on?STK[L.id]:'?')+'</span>'}).join('')+'</div></div>';
+  $('grid').innerHTML=h;$('totStars').textContent=ts;$('totBest').textContent=tb;
+  Array.prototype.forEach.call($('grid').querySelectorAll('.lv'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');start(l==='mix'?'mix':parseInt(l,10))})});
+}
+function starsHTML(n){var h='';for(var i=0;i<3;i++)h+='<i class="'+(i<n?'f':'')+'">⭐</i>';return h}
+function show(id){['menu','play','end'].forEach(function(s){$(s).classList.toggle('on',s===id)})}
+function toggles(){
+  ['mSnd','pSnd'].forEach(function(i){$(i).classList.toggle('off',!save.snd);$(i).textContent=save.snd?'🔊':'🔇'});
+  ['mVoz','pVoz'].forEach(function(i){$(i).classList.toggle('off',!save.voz);$(i).textContent=save.voz?'🗣️':'🤐'});
+}
+
+/* ---------- jogo ---------- */
+function start(id){
+  unlock();SFX.tap();
+  S.lvl=id;S.i=0;S.N=id==='mix'?10:8;S.score=0;S.streak=0;S.best=0;S.ok=0;S.used={};S.res=[];
+  $('ttl').textContent=(id==='mix'?'🏆 ':lvInfo(id).ic+' ')+lvInfo(id).big;
+  show('play');nextQ();
+}
+function genQ(){
+  var q,t=0;
+  do{q=G[S.lvl]();t++}while(S.used[q.sig]&&t<30);
+  S.used[q.sig]=1;return q;
+}
+function updStat(){
+  $('sc').textContent=S.score;$('stk').textContent='🔥 '+S.streak;$('cnt').textContent=Math.min(S.i+1,S.N)+'/'+S.N;
+  var d='';for(var k=0;k<S.N;k++)d+='<i class="'+(k<S.res.length?S.res[k]:(k===S.i?'cur':''))+'"></i>';$('dots').innerHTML=d;
+}
+function nextQ(){
+  if(S.i>=S.N){return finish()}
+  var q=genQ();S.q=q;S.locked=false;S.mistake=false;S.fill=0;
+  updStat();
+  var fb=$('fb');fb.className='';$('mas').textContent='🦉';
+  var h='<div class="qcard"><div class="prow"><div class="prompt">'+q.prompt+'</div><button class="say" id="say" aria-label="Ouvir">🔊</button></div><div class="visual">'+(q.visual||'')+'</div>';
+  if(q.type==='order'){
+    h+='<div class="slots" style="margin-top:12px">';
+    for(var i=0;i<q.nums.length;i++){h+=(i?'<span>'+(q.sign||'&lt;')+'</span>':'')+'<div class="slot" data-s="'+i+'"></div>'}
+    h+='</div>';
+  }
+  h+='</div>';
+  if(q.type==='order'){
+    h+='<div class="tiles">'+q.nums.map(function(n,i){return '<button class="tile" data-i="'+i+'" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>';
+  }else{
+    h+='<div class="opts '+(q.layout||'l-row')+'">'+q.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o.html+'</button>'}).join('')+'</div>';
+  }
+  var qa=$('qarea');qa.innerHTML=h;qa.scrollTop=0;
+  $('say').addEventListener('click',function(){unlock();say(q.speak)});
+  if(q.type==='order'){
+    Array.prototype.forEach.call(qa.querySelectorAll('.tile'),function(b){b.addEventListener('click',function(){tile(b)})});
+  }else{
+    Array.prototype.forEach.call(qa.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){choose(parseInt(b.getAttribute('data-i'),10),b)})});
+  }
+  setTimeout(function(){say(q.speak)},250);
+}
+function choose(i,btn){
+  if(S.locked)return;
+  var q=S.q,ok=q.opts[i].ok;
+  if(!ok&&!S.mistake&&q.opts.length>2){ // 1.ª tentativa errada: pista e nova tentativa
+    S.mistake=true;S.streak=0;btn.disabled=true;btn.classList.add('bad');SFX.bad();updStat();
+    var fb=$('fb');$('bub').innerHTML='💡 '+q.hint+'<br><b>Tenta outra vez!</b>';fb.className='show hintm';say(q.hint+' Tenta outra vez!');
+    return;
+  }
+  S.locked=true;
+  var all=$('qarea').querySelectorAll('.opt');
+  Array.prototype.forEach.call(all,function(b,k){b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('bad');else b.classList.add('dim')});
+  if(ok){burst(btn)}
+  answered(ok&&!S.mistake,ok);
+}
+function tile(b){
+  if(S.locked||b.classList.contains('used'))return;
+  var q=S.q,v=parseInt(b.getAttribute('data-v'),10);
+  if(v===q.sorted[S.fill]){
+    var sl=$('qarea').querySelector('.slot[data-s="'+S.fill+'"]');sl.textContent=v;sl.classList.add('f');b.classList.add('used');S.fill++;SFX.place();
+    if(S.fill===q.sorted.length){S.locked=true;burst(sl);answered(!S.mistake,true)}
+  }else{
+    S.mistake=true;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');SFX.bad();
+    var fb=$('fb');$('bub').innerHTML='💡 '+(q.hint||'')+' Tenta outra vez!';fb.className='show hintm';say((q.hint||'')+' Tenta outra vez.');
+  }
+}
+var PRAISE=['Muito bem!','Fantástico!','Boa!','Excelente!','És um campeão!','Parabéns!','Isso mesmo!','Estás a arrasar!'];
+function answered(ok,eventually){
+  var q=S.q,fb=$('fb'),bub=$('bub');
+  S.res[S.i]=ok?'ok':(eventually?'meh':'no');
+  if(!ok&&eventually){
+    S.score+=5;S.streak=0;SFX.ok();confetti(6);
+    bub.innerHTML='Boa! Conseguiste à segunda! <b>+5</b> ⭐';fb.className='show good';say('Boa! Conseguiste à segunda!');
+  }else if(ok){
+    var pts=10+Math.min(S.streak,5)*2;S.score+=pts;S.streak++;S.ok++;if(S.streak>S.best)S.best=S.streak;
+    SFX.ok();confetti(S.streak>=3?18:8);
+    var p=pick(PRAISE);
+    bub.innerHTML=p+' <b>+'+pts+'</b> ⭐'+(S.streak>=3?'<br>🔥 '+S.streak+' seguidas!':'');
+    $('mas').textContent='🦉';fb.className='show good';say(p);
+  }else{
+    S.streak=0;SFX.bad();
+    bub.innerHTML=(q.ansText||'Quase! A resposta certa é a verde 💚')+' 💪';
+    $('mas').textContent='🦉';fb.className='show oops';say('Quase! '+(q.ansSay||'Esta é a resposta certa.'));
+    if(q.reveal){try{q.reveal()}catch(e){}}
+  }
+  S.i++;updStat();
+  setTimeout(function(){var o=document.querySelector('#qarea .opts,#qarea .tiles');if(o&&o.scrollIntoView)o.scrollIntoView({block:'nearest'})},60);
+  if(S.i>=S.N)$('nextBtn').textContent='Ver resultado 🏁';else $('nextBtn').textContent='Continuar ➡️';
+}
+function finish(){
+  var d=sget(S.lvl),st=starsFor(S.ok,S.N),newRec=S.score>d.best;
+  var prevStars=d.stars;
+  if(newRec)d.best=S.score;if(st>d.stars)d.stars=st;persist();
+  var newStk=prevStars===0&&st>0;
+  show('end');
+  $('endMas').textContent=st===3?'🦉🏆':(st>=1?'🦉🎉':'🦉💪');
+  $('endT').textContent=st===3?'Fantástico!':(st===2?'Muito bem!':(st===1?'Boa!':'Vamos treinar mais!'));
+  var h='';for(var i=0;i<3;i++)h+='<i>⭐</i>';$('endS').innerHTML=h;
+  var items=$('endS').querySelectorAll('i');
+  for(var k=0;k<st;k++)(function(k){setTimeout(function(){items[k].classList.add('f');SFX.star()},500+k*450)})(k);
+  $('endSc').innerHTML='Acertaste <b>'+S.ok+'</b> de '+S.N+' à primeira<br>⭐ Pontos: <b>'+S.score+'</b><br>🔥 Melhor sequência: <b>'+S.best+'</b><br>'+(newRec&&S.score>0?'🏆 <b>Novo recorde!</b>':'🏅 Recorde: '+d.best)+(newStk?'<div class="newstk">'+STK[S.lvl]+'</div>Ganhaste um autocolante novo!':'');
+  setTimeout(function(){SFX.win();confetti(st>=2?50:25)},300);
+  say(st===3?'Fantástico! Três estrelas!':(st>=1?'Muito bem! Ganhaste '+(st===1?'uma estrela':'duas estrelas')+'!':'Boa tentativa! Vamos treinar outra vez.'));
+  var nx=(typeof S.lvl==='number'&&S.lvl<8)?S.lvl+1:(S.lvl===8?'mix':null);
+  $('eNext').style.display=nx?'block':'none';
+  $('eNext').onclick=function(){if(nx)start(nx)};
+  $('eNext').textContent=nx==='mix'?'🏆 Desafio do Teste':'Próximo jogo ➡️';
+  $('eAgain').onclick=function(){start(S.lvl)};
+  $('eMenu').onclick=toMenu;
+}
+function toMenu(){try{speechSynthesis.cancel()}catch(e){}renderMenu();show('menu')}
+
+/* ---------- ligações ---------- */
+$('nextBtn').addEventListener('click',function(){SFX.tap();nextQ()});
+$('back').addEventListener('click',toMenu);
+function tSnd(){save.snd=!save.snd;persist();toggles();unlock();SFX.tap()}
+function tVoz(){save.voz=!save.voz;persist();toggles();if(!save.voz){try{speechSynthesis.cancel()}catch(e){}}else say('Olá! Vamos jogar?')}
+$('mSnd').addEventListener('click',tSnd);$('pSnd').addEventListener('click',tSnd);
+$('mVoz').addEventListener('click',tVoz);$('pVoz').addEventListener('click',tVoz);
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+document.addEventListener('dblclick',function(e){e.preventDefault()});
+var lastT=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lastT<300&&e.target.tagName!=='BUTTON')e.preventDefault();lastT=n},{passive:false});
+window.__mat={G:G,start:start,S:S};
+toggles();renderMenu();
+})();
+</script>
+</body>
+</html>
