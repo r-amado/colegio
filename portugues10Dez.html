@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8fd8d2">
+<title>Lagoa das Letras</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐸</text></svg>">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(portugues10Dez/fonts/baloo-2-600.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(portugues10Dez/fonts/baloo-2-800.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(portugues10Dez/fonts/nunito-600.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(portugues10Dez/fonts/nunito-800.woff2) format("woff2")}
+@font-face{font-family:"Playwrite PT";font-weight:400;font-display:swap;src:url(portugues10Dez/fonts/playwrite-pt-400.woff2) format("woff2")}
+
+:root{
+  --water1:#d4f4ef;--water2:#8fd8d2;--card:#ffffff;--ink:#0b3c49;--muted:#4c7480;--line:#cfe6e4;
+  --pad:#7ed957;--pad2:#5cc24a;--padink:#0c3d17;--accent:#ff6f91;--sun:#ffc83d;--blue:#2aa7c9;
+  --good:#22b86a;--bad:#f2546b;--btn:#ffffff;--btnsh:#b9d9d6;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --water1:#0b3c49;--water2:#062730;--card:#12505f;--ink:#effcf9;--muted:#a9d3d2;--line:#236a78;
+    --pad:#58b947;--pad2:#3f9c3a;--padink:#06270d;--btn:#17606f;--btnsh:#072c35;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --water1:#0b3c49;--water2:#062730;--card:#12505f;--ink:#effcf9;--muted:#a9d3d2;--line:#236a78;
+  --pad:#58b947;--pad2:#3f9c3a;--padink:#06270d;--btn:#17606f;--btnsh:#072c35;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--water2)}
+body{background:linear-gradient(180deg,var(--water1),var(--water2)) fixed;color:var(--ink);
+  font-family:"Nunito","Trebuchet MS","Segoe UI",sans-serif;font-weight:600;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+h1,h2,.num,.opt,.big,.expr{font-family:"Baloo 2","Nunito","Trebuchet MS",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+#app{max-width:600px;margin:0 auto;padding:16px 16px 28px;min-height:100%}
+
+/* ---------- mapa ---------- */
+.top{text-align:center;padding:8px 0 4px}
+.top h1{font-size:clamp(2rem,9vw,2.9rem);line-height:1;margin:0;font-weight:800;letter-spacing:-.01em}
+.top p{margin:6px 0 0;color:var(--muted);font-size:1.05rem}
+.frog{font-size:3.4rem;display:inline-block;animation:hop 2.4s ease-in-out 1}
+@keyframes hop{0%,100%{transform:translateY(0)}20%{transform:translateY(-22px) rotate(-8deg)}40%{transform:translateY(0)}55%{transform:translateY(-10px)}70%{transform:translateY(0)}}
+.count{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:6px 16px;margin-top:10px;font-weight:800;font-size:1.1rem;border:3px solid var(--line)}
+.trophy{background:var(--sun);color:#3b2a00;border-radius:22px;padding:12px 16px;margin:14px 0 0;font-weight:800;text-align:center;font-size:1.1rem}
+.pond{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:18px 0 46px}
+.pad{aspect-ratio:1;border:0;border-radius:50%;padding:0 10% 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:conic-gradient(from 28deg,transparent 0 30deg,var(--pad) 30deg 200deg,var(--pad2) 200deg 360deg);
+  color:var(--padink);filter:drop-shadow(0 7px 0 rgba(6,60,70,.28));transition:transform .12s}
+.pad:nth-child(even){transform:translateY(38px)}
+.pad:active{transform:scale(.95)}
+.pad:nth-child(even):active{transform:translateY(38px) scale(.95)}
+.pad .e{font-size:clamp(2rem,10vw,2.9rem);line-height:1}
+.pad .n{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:clamp(.98rem,4.4vw,1.25rem);line-height:1.05;text-align:center}
+.pad .s{font-size:1.05rem;letter-spacing:2px}
+.pad .s i{font-style:normal;opacity:.28}
+.pad .s i.on{opacity:1}
+.pad.final{background:conic-gradient(from 28deg,transparent 0 30deg,var(--sun) 30deg 200deg,#ffb020 200deg 360deg);color:#3b2a00;grid-column:1/-1;justify-self:center;width:52%}
+.album{background:var(--card);border-radius:24px;padding:14px;border:3px solid var(--line)}
+.album h2{margin:0 0 8px;font-size:1.2rem}
+.stks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.stks span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(1.1rem,5.5vw,1.7rem);background:var(--water1);border:2px dashed var(--line);color:var(--muted);font-weight:800}
+.stks span.on{border-style:solid;border-color:var(--sun);background:var(--card)}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tool{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;min-height:46px}
+.tool.off{opacity:.55}
+
+/* ---------- jogo ---------- */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ic{width:50px;height:50px;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:1.4rem;font-weight:800;flex:none;box-shadow:0 4px 0 var(--btnsh)}
+.ic:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btnsh)}
+.dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.dots i.ok{background:var(--good);border-color:var(--good)}
+.dots i.meh{background:var(--sun);border-color:var(--sun)}
+.dots i.cur{border-color:var(--accent);transform:scale(1.25)}
+.card{background:var(--card);border-radius:28px;padding:16px;border:3px solid var(--line);box-shadow:0 8px 0 var(--btnsh)}
+.q h2{margin:0 0 4px;font-size:clamp(1.25rem,5.4vw,1.6rem);line-height:1.2;font-weight:800;text-align:center}
+.vis{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;max-width:100%;overflow-x:auto}
+.hint{margin:12px 0 0;background:var(--water1);border-radius:16px;padding:10px 12px;text-align:center;font-weight:800;color:var(--ink)}
+.hint[hidden]{display:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.one{grid-template-columns:1fr}
+.opts.seq{grid-template-columns:repeat(5,1fr);gap:8px}
+.opt{min-height:84px;border-radius:22px;border:3px solid var(--line);background:var(--btn);font-size:2.1rem;font-weight:800;line-height:1.1;padding:8px;
+  box-shadow:0 6px 0 var(--btnsh);display:grid;place-items:center;transition:transform .08s}
+.opts.seq .opt{min-height:58px;font-size:1.6rem;border-radius:16px;padding:4px}
+.opt.txt{font-size:1.5rem}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--btnsh)}
+.opt.good{background:var(--good);border-color:var(--good);color:#fff;animation:pop .45s}
+.opt.bad{animation:shake .4s;opacity:.4}
+.opt:disabled{cursor:default}
+@keyframes pop{50%{transform:scale(1.09)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);background:var(--good);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:2rem;
+  padding:10px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;white-space:nowrap;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* ---------- peças visuais ---------- */
+.tf{display:grid;grid-template-columns:repeat(5,44px);border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
+.tf span{width:44px;height:44px;border:1.5px solid var(--ink);display:grid;place-items:center}
+.tf b{width:30px;height:30px;border-radius:50%;display:block;position:relative}
+.tf b.d1{background:var(--blue)}.tf b.d2{background:var(--accent)}
+.tf b.x::after,.objs span.x::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:var(--bad);font-weight:800;font-size:1.9rem;line-height:1}
+.tf.sm{grid-template-columns:repeat(5,24px);border-width:2px}
+.tf.sm span{width:24px;height:24px;border-width:1px}.tf.sm b{width:16px;height:16px}
+.objs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:2.3rem;line-height:1.15;max-width:330px}
+.objs span{position:relative;display:inline-block}
+.objs span.x{opacity:.75}
+.expr{font-size:2.5rem;font-weight:800;line-height:1.1;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qm{background:var(--accent);color:#fff;border-radius:12px;min-width:46px;padding:0 10px;display:inline-grid;place-items:center}
+.big{font-size:3.4rem;font-weight:800;line-height:1}
+.word{font-family:"Baloo 2",cursive;font-size:3rem;font-weight:800;border:4px solid var(--blue);border-radius:50%;padding:8px 34px}
+.nl{width:100%;max-width:520px;min-width:300px;color:var(--ink)}
+.pw{width:190px;color:var(--ink)}
+.dice{display:inline-grid;grid-template-columns:repeat(3,1fr);width:64px;height:64px;padding:8px;gap:2px;border-radius:14px;background:var(--card);border:3px solid var(--ink)}
+.dice i{border-radius:50%}.dice i.p{background:var(--ink)}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tal{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--ink)}
+.tal svg{height:44px;width:auto}
+.opt .tal svg{height:34px}
+.seqv{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:2rem;line-height:1.2}
+.seqv .qm{font-size:1.6rem;min-width:40px}
+.book{display:flex;border:4px solid var(--blue);border-radius:10px;overflow:hidden}
+.book span{width:70px;height:78px;display:grid;place-items:center;font:800 2.6rem "Baloo 2",sans-serif;border-right:3px solid var(--blue)}
+.book span:last-child{border-right:0}
+.book span.h{background:var(--accent);color:#fff}
+.tt{border-collapse:collapse;font-size:1.6rem}
+.tt td{border:2.5px solid var(--ink);padding:6px 14px;text-align:center}
+.dp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dp .ttl{font-weight:800;color:var(--muted)}
+.dp .cols{display:flex;align-items:flex-end;border-bottom:4px solid var(--ink);padding:0 8px}
+.dp .col{width:62px;display:flex;flex-direction:column-reverse;align-items:center;gap:5px;padding-bottom:6px}
+.dp .col i{width:22px;height:22px;border-radius:50%;background:var(--blue)}
+.dp .lab{display:flex;padding:0 8px}.dp .lab span{width:62px;text-align:center;font-size:1.9rem}
+.story{font-size:1.15rem;text-align:center;background:var(--water1);border-radius:16px;padding:10px 12px;border:2px dashed var(--line)}
+.slots{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;font:800 1.5rem "Baloo 2",sans-serif}
+.slots b{width:46px;height:54px;border-radius:12px;border:3px dashed var(--line);display:grid;place-items:center;font-size:1.9rem}
+.slots b.f{border-style:solid;border-color:var(--good);background:var(--good);color:#fff}
+.slots b.n{border-color:var(--accent)}
+
+/* ---------- resultado ---------- */
+.res{text-align:center;padding-top:6vh}
+.res .stars{font-size:4rem;letter-spacing:6px;line-height:1}
+.res .stars i{font-style:normal;opacity:.2;display:inline-block}
+.res .stars i.on{opacity:1;animation:pop .6s both}
+.res .stars i.on:nth-child(2){animation-delay:.25s}.res .stars i.on:nth-child(3){animation-delay:.5s}
+.res h2{font-size:2rem;margin:14px 0 4px}
+.res p{font-size:1.15rem;color:var(--muted);margin:0 0 6px}
+.res .stk{font-size:5rem;margin:8px 0}
+.cta{display:block;width:100%;min-height:64px;border-radius:22px;border:0;background:var(--accent);color:#fff;font:800 1.4rem "Baloo 2",sans-serif;box-shadow:0 6px 0 #c94b6b;margin-top:14px}
+.cta.alt{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:0 6px 0 var(--btnsh)}
+.cta:active{transform:translateY(4px)}
+.conf{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- letras ---------- */
+.cur{font-family:"Playwrite PT","Segoe Script","Bradley Hand",cursive;font-weight:400;letter-spacing:0}
+.prt{font-family:"Nunito","Trebuchet MS",sans-serif;font-weight:800}
+.hl{color:var(--accent);font-size:1.25em}
+.pic{font-size:4.6rem;line-height:1.1;display:inline-block}
+.pic svg{width:5rem;height:5rem;display:block}
+.pic.md{font-size:2.9rem}.pic.md svg{width:3.1rem;height:3.1rem}
+.pic.sm{font-size:2rem}.pic.sm svg{width:2.1rem;height:2.1rem}
+.pair{display:inline-flex;gap:18px;align-items:center}
+.word{font-size:2.5rem;line-height:1.5;text-align:center}
+.word.cur{font-size:2.1rem;line-height:1.9}
+.gap{display:inline-block;min-width:1.5em;margin:0 .12em;border-bottom:5px solid var(--accent);color:var(--accent);text-align:center;font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.1}
+.bigd{font-size:3.4rem;line-height:1.4;color:var(--accent);border:4px solid var(--accent);border-radius:24px;padding:0 28px}
+.bigd.cur{font-size:2.8rem;line-height:1.9}
+.sent{font-size:1.75rem;line-height:1.45;text-align:center;background:var(--water1);border-radius:16px;padding:10px 14px;border:2px dashed var(--line)}
+.sent.cur{font-size:1.5rem;line-height:2}
+.listen{border:3px solid var(--blue);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 22px;font:800 1.2rem "Baloo 2",sans-serif;min-height:50px;box-shadow:0 4px 0 var(--btnsh)}
+.listen:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btnsh)}
+.opt{font-family:"Baloo 2","Nunito",sans-serif}
+.opt.cur,.opt .cur{font-family:"Playwrite PT","Segoe Script",cursive;font-weight:400;font-size:1em;line-height:1.7}
+.opt.prt,.opt .prt{font-family:"Nunito",sans-serif;font-weight:800}
+.opt .txt{font-size:1.75rem}
+.opt .txt.cur{font-size:1.75rem}
+.opt .stxt{font-size:1.3rem;line-height:1.35}
+.opt .stxt.cur{font-size:1.22rem;line-height:1.9}
+.opts.five{grid-template-columns:repeat(5,1fr);gap:8px}
+.opts.five .opt{min-height:72px;padding:4px;border-radius:18px}
+.opts.row .opt{display:flex;gap:14px;justify-content:center;align-items:center}
+.opts.tiles{grid-template-columns:repeat(4,1fr);gap:10px}
+.opts.tiles .opt{min-height:70px;font-size:1.9rem;padding:4px}
+.opts.tiles .opt.cur{font-size:1.75rem}
+.opts.tiles.wide{grid-template-columns:repeat(3,1fr)}
+.opts.tiles.wide .opt{font-size:1.4rem}
+.opts.words{grid-template-columns:repeat(3,1fr);gap:10px}
+.opts.words .opt{min-height:66px;font-size:1.45rem;padding:4px}
+.balls{display:inline-flex;gap:6px}
+.balls i{width:24px;height:24px;border-radius:50%;background:var(--accent);display:block}
+.slotc{margin-top:22px;padding:12px}
+.slots{gap:8px}
+.slots b{width:auto;min-width:50px;padding:0 8px;height:58px;font-size:1.7rem}
+.slots.cur b{font-size:1.6rem;font-weight:400}
+.slots.wide b{min-width:64px;font-size:1.3rem}
+.stks.six{grid-template-columns:repeat(6,1fr)}
+.pad .n{padding:0 4px}
+.opts.five .opt{font-size:1.9rem}
+.opts.words .opt .cur{font-size:1.35rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.AUD={"A Pepa papou a papaia.": "f00", "A mesma letra pode ser maiúscula ou minúscula, de imprensa ou manuscrita.": "f01", "A primeira palavra da frase também tem maiúscula, mas não é um nome próprio. Procura o nome de uma pessoa.": "f02", "A tia ata o totó.": "f03", "A tia dita o ditado.": "f04", "A tia põe o tapete.": "f05", "Bate uma palma por cada sílaba.": "f06", "Cada sílaba diz-se de uma só vez. Bate palmas para as separar.": "f07", "Chegaste ao fim! Joga outra vez para ganhares mais estrelas.": "f08", "Com que letra começa a palavra?": "f09", "Com que sílaba começa a palavra?": "f10", "Compara as palavras, uma a uma.": "f11", "Diz a palavra aos bocadinhos, a bater palmas.": "f12", "Diz a palavra devagar e ouve o som que falta.": "f13", "Diz a palavra devagar. Qual é o primeiro som?": "f14", "Diz a palavra devagar. Que letra vem a seguir?": "f15", "Diz a palavra devagar. Que sílaba vem a seguir?": "f16", "Diz só o primeiro bocadinho da palavra.": "f17", "Este nome é próprio ou comum?": "f18", "Eu papo o pão.": "f19", "Lê a frase. Toca na frase igual, em letra manuscrita.": "f20", "Lê a frase. Toca nas imagens certas.": "f21", "Lê a palavra. Toca na imagem certa.": "f22", "Lê devagar, juntando as sílabas.": "f23", "Muito bem! Acertaste quase tudo à primeira.": "f24", "O Pepe papa pão.": "f25", "O Tito tapa o pote.": "f26", "O dado é da tia.": "f27", "O pai deu o dado.": "f28", "O pai põe a data.": "f29", "O pai põe o tapete.": "f30", "O pai é o papá.": "f31", "O tapete é teu.": "f32", "O tio Tó tapa o pote.": "f33", "O tio apita o apito.": "f34", "Ordena as letras para escrever a palavra.": "f35", "Ordena as palavras para formar a frase.": "f36", "Ordena as sílabas para formar a palavra.": "f37", "Os nomes comuns são nomes de coisas, de animais ou de pessoas em geral. Escrevem-se com letra minúscula.": "f38", "Os nomes próprios escrevem-se com letra maiúscula. Qual está bem escrito?": "f39", "Os nomes próprios são nomes de pessoas, de países ou de cidades. Começam com letra maiúscula.": "f40", "Ouve a frase outra vez. Que palavra vem a seguir?": "f41", "Ouve a frase. Toca na frase que ouviste.": "f42", "Ouve a palavra. Que ditongo ouves?": "f43", "Ouve a palavra. Toca na palavra que ouviste.": "f44", "Perfeito! Acertaste tudo à primeira.": "f45", "Procura as duas vogais juntas em cada palavra.": "f46", "Qual destas palavras é um nome comum?": "f47", "Qual destas palavras é um nome próprio?": "f48", "Qual é a divisão silábica certa?": "f49", "Quantas sílabas tem a palavra? Bate palmas para contar.": "f50", "Que ditongo falta na palavra?": "f51", "Que sílaba falta na palavra?": "f52", "Que vogal falta na palavra?": "f53", "Toca em todas as letras dê.": "f54", "Toca em todas as letras i.": "f55", "Toca em todas as letras pê.": "f56", "Toca em todas as letras tê.": "f57", "Toca em todas as letras u.": "f58", "Toca em todas as letras á.": "f59", "Toca em todas as letras é.": "f60", "Toca em todas as letras ó.": "f61", "Toca na palavra que corresponde à imagem.": "f62", "Toca na palavra que tem este ditongo.": "f63", "Toca no nome próprio que está na frase.": "f64", "Um ditongo são duas vogais juntas na mesma sílaba. Ouve outra vez com atenção.": "f65", "É a Pepa e o Pipo.": "f66", "É a pata e o patito.": "f67", "É a pata e o pato.": "f68", "É a pipa e o pião.": "f69", "É a teia e o teto.": "f70", "É a tia e o tio.": "f71", "É a tua tia e o teu pai.": "f72", "É o apito do Tó.": "f73", "É o dedo do tio.": "f74", "É o dia do pai.": "f75", "É o oito e a teia.": "f76", "É o pai e a pipa.": "f77", "É o pato.": "f78", "É o pote, tia.": "f79", "É o pé e o pau.": "f80", "É o tatu e o apito.": "f81", "É o teu apito, pai.": "f82", "É o teu tapete.": "f83", "abelha": "p000", "abriu": "p001", "abóbora": "p002", "anjo": "p003", "apita": "p004", "apito": "p005", "aranha": "p006", "astronauta": "p007", "autocarro": "p008", "avião": "p009", "aviões": "p010", "azuis": "p011", "bacalhau": "p012", "bailarina": "p013", "balão": "p014", "balões": "p015", "banana": "p016", "batata": "p017", "bicicleta": "p018", "biscoito": "p019", "boi": "p020", "bola": "p021", "bolo": "p022", "borboleta": "p023", "bota": "p024", "botões": "p025", "cacau": "p026", "cadeira": "p027", "caixa": "p028", "calções": "p029", "casa": "p030", "cavalo": "p031", "cidade": "p032", "comboio": "p033", "coração": "p034", "corações": "p035", "couve": "p036", "cuidado": "p037", "cães": "p038", "cão": "p039", "dado": "p040", "data": "p041", "dedada": "p042", "dedo": "p043", "deitado": "p044", "dente": "p045", "dez": "p046", "dia": "p047", "diamante": "p048", "dinheiro": "p049", "dinossauro": "p050", "ditado": "p051", "doce": "p052", "doido": "p053", "dois": "p054", "dormiu": "p055", "duche": "p056", "duende": "p057", "dueto": "p058", "elefante": "p059", "erva": "p060", "escola": "p061", "estrela": "p062", "euro": "p063", "fita": "p064", "flor": "p065", "fogo": "p066", "fugiu": "p067", "galinha": "p068", "gato": "p069", "gelado": "p070", "gelo": "p071", "girafa": "p072", "igreja": "p073", "iguana": "p074", "ilha": "p075", "leite": "p076", "leão": "p077", "leões": "p078", "limão": "p079", "limões": "p080", "livro": "p081", "lobo": "p082", "louça": "p083", "lua": "p084", "lupa": "p085", "luva": "p086", "macaco": "p087", "mar": "p088", "meias": "p089", "mel": "p090", "melão": "p091", "mota": "p092", "muro": "p093", "museu": "p094", "mãe": "p095", "mão": "p096", "noite": "p097", "nuvem": "p098", "oito": "p099", "olho": "p100", "ouriço": "p101", "ouro": "p102", "ovelha": "p103", "ovo": "p104", "pai": "p105", "palhaço": "p106", "panda": "p107", "papa": "p108", "papagaio": "p109", "papaia": "p110", "papá": "p111", "partiu": "p112", "pata": "p113", "patito": "p114", "pato": "p115", "pau": "p116", "peixe": "p117", "pera": "p118", "peru": "p119", "piano": "p120", "pinguim": "p121", "pipa": "p122", "pipocas": "p123", "pizza": "p124", "pião": "p125", "polvo": "p126", "pomada": "p127", "porta": "p128", "pote": "p129", "praia": "p130", "pudim": "p131", "pá": "p132", "pães": "p133", "pão": "p134", "pé": "p135", "queijo": "p136", "rato": "p137", "rei": "p138", "roupa": "p139", "ruivo": "p140", "salada": "p141", "sapato": "p142", "sapo": "p143", "sino": "p144", "sol": "p145", "sorriu": "p146", "sumo": "p147", "tambor": "p148", "tapa": "p149", "tapete": "p150", "tartaruga": "p151", "tatu": "p152", "taça": "p153", "teia": "p154", "telefone": "p155", "telemóvel": "p156", "televisão": "p157", "tesoura": "p158", "tesouro": "p159", "teto": "p160", "tia": "p161", "tigre": "p162", "tijolo": "p163", "tio": "p164", "tomate": "p165", "torneira": "p166", "totó": "p167", "touro": "p168", "tubarão": "p169", "uivo": "p170", "unha": "p171", "unicórnio": "p172", "urso": "p173", "uvas": "p174", "vaca": "p175", "viu": "p176", "águia": "p177", "árvore": "p178", "íman": "p179", "óculos": "p180"};</script>
+<script>
+/* ================= utilitários ================= */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,k)=>shuffle(a).slice(0,k);
+const uniq=a=>[...new Set(a)];
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i===0?j:Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1))}return m[a.length][b.length]}
+const nearest=(w,list,k)=>shuffle(list.filter(x=>x!==w)).sort((x,y)=>lev(w,x)-lev(w,y)).slice(0,k);
+function mix(a){if(a.length<2)return [...a];for(let i=0;i<12;i++){const s=shuffle(a);if(s.join('|')!==a.join('|'))return s}return [...a].reverse()}
+
+/* ================= palavras: imagem e sílabas ================= */
+const WD={};
+(`abelha|🐝|a-be-lha;árvore|🌳|ár-vo-re;aranha|🕷️|a-ra-nha;avião|✈️|a-vi-ão;anjo|👼|an-jo;águia|🦅|á-gui-a;abóbora|🎃|a-bó-bo-ra;
+elefante|🐘|e-le-fan-te;erva|🌿|er-va;estrela|⭐|es-tre-la;escola|🏫|es-co-la;iguana|🦎|i-gua-na;ilha|🏝️|i-lha;igreja|⛪|i-gre-ja;íman|🧲|í-man;
+ovelha|🐑|o-ve-lha;ovo|🥚|o-vo;olho|👁️|o-lho;óculos|👓|ó-cu-los;uvas|🍇|u-vas;urso|🐻|ur-so;unicórnio|🦄|u-ni-cór-ni-o;unha|💅|u-nha;
+pato|🦆|pa-to;gato|🐱|ga-to;rato|🐭|ra-to;sapo|🐸|sa-po;casa|🏠|ca-sa;vaca|🐮|va-ca;bola|⚽|bo-la;sol|☀️|sol;fogo|🔥|fo-go;lobo|🐺|lo-bo;bolo|🎂|bo-lo;
+mota|🏍️|mo-ta;bota|🥾|bo-ta;dedo|☝️|de-do;mel|🍯|mel;pera|🍐|pe-ra;gelo|🧊|ge-lo;livro|📕|li-vro;fita|🎀|fi-ta;sino|🔔|si-no;tigre|🐯|ti-gre;pizza|🍕|pi-zza;
+lua|🌙|lu-a;luva|🧤|lu-va;sumo|🧃|su-mo;lupa|🔍|lu-pa;nuvem|☁️|nu-vem;muro|🧱|mu-ro;dado|🎲|da-do;
+pai|👨‍👦|pai;caixa|📦|cai-xa;papagaio|🦜|pa-pa-gai-o;bailarina|💃|bai-la-ri-na;praia|🏖️|prai-a;autocarro|🚌|au-to-ca-rro;astronauta|👨‍🚀|as-tro-nau-ta;cacau|🍫|ca-cau;bacalhau|🐟|ba-ca-lhau;
+rei|🤴|rei;meias|🧦|mei-as;cadeira|🪑|ca-dei-ra;leite|🥛|lei-te;peixe|🐟|pei-xe;queijo|🧀|quei-jo;teia|🕸️|tei-a;torneira|🚰|tor-nei-ra;euro|💶|eu-ro;museu|🏛️|mu-seu;
+boi|🐂|boi;oito|8️⃣|oi-to;noite|🌃|noi-te;dois|2️⃣|dois;comboio|🚂|com-boi-o;biscoito|🍪|bis-coi-to;ouro|🥇|ou-ro;roupa|👕|rou-pa;couve|🥬|cou-ve;touro|🐃|tou-ro;ouriço|🦔|ou-ri-ço;tesouro|💰|te-sou-ro;louça|🍽️|lou-ça;
+fugiu|🏃|fu-giu;sorriu|😄|so-rriu;dormiu|😴|dor-miu;caiu|🤕|ca-iu;partiu|💔|par-tiu;abriu|🚪|a-briu;viu|👀|viu;ruivo|👨‍🦰|rui-vo;cuidado|⚠️|cui-da-do;uivo|🐺|ui-vo;azuis|🔵|a-zuis;
+mão|✋|mão;pão|🍞|pão;limão|🍋|li-mão;leão|🦁|le-ão;cão|🐶|cão;balão|🎈|ba-lão;coração|❤️|co-ra-ção;melão|🍈|me-lão;tubarão|🦈|tu-ba-rão;
+mãe|👩‍👧|mãe;cães|🐕🐕|cães;pães|🥖🥖|pães;balões|🎈🎈|ba-lões;botões|🔘🔘|bo-tões;limões|🍋🍋|li-mões;leões|🦁🦁|le-ões;corações|💕|co-ra-ções;aviões|✈️✈️|a-vi-ões;calções|🩳|cal-ções;
+piano|🎹|pi-a-no;pote|🏺|po-te;pudim|🍮|pu-dim;palhaço|🤡|pa-lha-ço;peru|🦃|pe-ru;pipocas|🍿|pi-po-cas;pomada|🧴|po-ma-da;panda|🐼|pan-da;polvo|🐙|pol-vo;porta|🚪|por-ta;pinguim|🐧|pin-guim;
+tapete|#tapete|ta-pe-te;taça|🏆|ta-ça;telefone|☎️|te-le-fo-ne;tijolo|🧱|ti-jo-lo;tomate|🍅|to-ma-te;tartaruga|🐢|tar-ta-ru-ga;tambor|🥁|tam-bor;tesoura|✂️|te-sou-ra;televisão|📺|te-le-vi-são;telemóvel|📱|te-le-mó-vel;
+data|📅|da-ta;dia|🌞|di-a;diamante|💎|di-a-man-te;doce|🍬|do-ce;duende|🧝|du-en-de;duche|🚿|du-che;dente|🦷|den-te;dinossauro|🦕|di-nos-sau-ro;dez|🔟|dez;dinheiro|💶|di-nhei-ro;
+sapato|👞|sa-pa-to;batata|🥔|ba-ta-ta;apito|#apito|a-pi-to;gelado|🍦|ge-la-do;salada|🥗|sa-la-da;cidade|🏙️|ci-da-de;papa|🥣|pa-pa;pata|🐾|pa-ta;
+pé|🦶|pé;flor|🌸|flor;mar|🌊|mar;cavalo|🐴|ca-va-lo;banana|🍌|ba-na-na;galinha|🐔|ga-li-nha;girafa|🦒|gi-ra-fa;macaco|🐒|ma-ca-co;borboleta|🦋|bor-bo-le-ta;bicicleta|🚲|bi-ci-cle-ta;
+pau|#pau|pau;pá|#pa|pá;pião|#piao|pi-ão;tia|👩|ti-a;tio|👨|ti-o`).replace(/\n/g,'').split(';').forEach(r=>{const [w,e,s]=r.split('|');WD[w]={e,syl:s.split('-')}});
+const ICONS={
+ tapete:'<svg viewBox="0 0 64 64"><g stroke="#7a3b1d" stroke-width="2.5" stroke-linecap="round"><path d="M14 8v6M22 8v6M30 8v6M38 8v6M46 8v6M14 50v6M22 50v6M30 50v6M38 50v6M46 50v6"/></g><rect x="9" y="13" width="46" height="38" rx="4" fill="#e4572e"/><rect x="9" y="21" width="46" height="6" fill="#ffc83d"/><rect x="9" y="37" width="46" height="6" fill="#ffc83d"/><rect x="9" y="29" width="46" height="6" fill="#2aa7c9"/></svg>',
+ apito:'<svg viewBox="0 0 64 64"><rect x="6" y="18" width="34" height="14" rx="3" fill="#ffc83d" stroke="#8a6200" stroke-width="2.5"/><circle cx="40" cy="36" r="17" fill="#ffc83d" stroke="#8a6200" stroke-width="2.5"/><circle cx="40" cy="36" r="6" fill="#8a6200"/><rect x="22" y="15" width="9" height="6" fill="#8a6200"/></svg>',
+ piao:'<svg viewBox="0 0 64 64"><rect x="29" y="4" width="6" height="14" rx="3" fill="#8a5a2b"/><path d="M10 22 Q32 10 54 22 Q50 44 32 60 Q14 44 10 22Z" fill="#22b86a" stroke="#0c5e34" stroke-width="2.5"/><path d="M11 28 Q32 38 53 28" fill="none" stroke="#ffc83d" stroke-width="5"/><path d="M16 39 Q32 47 48 39" fill="none" stroke="#f2546b" stroke-width="4"/></svg>',
+ pau:'<svg viewBox="0 0 64 64"><g stroke="#8a5a2b" stroke-linecap="round" fill="none"><path d="M8 54 L54 10" stroke-width="8"/><path d="M30 33 L44 38" stroke-width="5"/><path d="M40 23 L34 10" stroke-width="5"/></g></svg>',
+ pa:'<svg viewBox="0 0 64 64"><path d="M40 24 L14 50" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M9 45 l10 10" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M36 12 Q50 4 60 16 Q62 30 50 30 L36 26 Z" fill="#9aa7ad" stroke="#4d5a60" stroke-width="2.5" stroke-linejoin="round"/></svg>'};
+const pic=(w,cls='')=>{const e=WD[w].e;return `<span class="pic ${cls}" aria-hidden="true">${e[0]==='#'?ICONS[e.slice(1)]:e}</span>`};
+const sty=()=>Math.random()<.5?'cur':'prt';
+const wordH=(h,c)=>`<div class="word ${c||sty()}">${h}</div>`;
+const gap=(pre,post,c)=>wordH(`${pre}<span class="gap">?</span>${post}`,c);
+const listen='<button class="listen" data-act="say" aria-label="Ouvir outra vez">🔊 Ouvir</button>';
+const tx=(a,cls='txt')=>a.map(o=>({h:`<span class="${cls}">${o.h}</span>`,ok:o.ok}));
+
+/* ================= textos falados ================= */
+const T={
+ start:'Com que letra começa a palavra?',vfill:'Que vogal falta na palavra?',
+ dfill:'Que ditongo falta na palavra?',dhear:'Ouve a palavra. Que ditongo ouves?',dpick:'Toca na palavra que tem este ditongo.',
+ syl1:'Com que sílaba começa a palavra?',sfill:'Que sílaba falta na palavra?',
+ count:'Quantas sílabas tem a palavra? Bate palmas para contar.',div:'Qual é a divisão silábica certa?',build:'Ordena as sílabas para formar a palavra.',
+ wp:'Lê a palavra. Toca na imagem certa.',pw:'Toca na palavra que corresponde à imagem.',dit:'Ouve a palavra. Toca na palavra que ouviste.',letters:'Ordena as letras para escrever a palavra.',
+ match:'Lê a frase. Toca na frase igual, em letra manuscrita.',sdit:'Ouve a frase. Toca na frase que ouviste.',sorder:'Ordena as palavras para formar a frase.',spic:'Lê a frase. Toca nas imagens certas.',
+ prop:'Qual destas palavras é um nome próprio?',com:'Qual destas palavras é um nome comum?',cls:'Este nome é próprio ou comum?',spell:'Os nomes próprios escrevem-se com letra maiúscula. Qual está bem escrito?',nsent:'Toca no nome próprio que está na frase.'};
+const LN={a:'á',e:'é',i:'i',o:'ó',u:'u',p:'pê',t:'tê',d:'dê'};
+const TL=l=>`Toca em todas as letras ${LN[l]}.`;
+const H={
+ start:'Diz a palavra devagar. Qual é o primeiro som?',vfill:'Diz a palavra devagar e ouve o som que falta.',multi:'A mesma letra pode ser maiúscula ou minúscula, de imprensa ou manuscrita.',
+ dit:'Um ditongo são duas vogais juntas na mesma sílaba. Ouve outra vez com atenção.',dpick:'Procura as duas vogais juntas em cada palavra.',
+ syl1:'Diz só o primeiro bocadinho da palavra.',sfill:'Diz a palavra aos bocadinhos, a bater palmas.',count:'Bate uma palma por cada sílaba.',div:'Cada sílaba diz-se de uma só vez. Bate palmas para as separar.',build:'Diz a palavra devagar. Que sílaba vem a seguir?',
+ read:'Lê devagar, juntando as sílabas.',letters:'Diz a palavra devagar. Que letra vem a seguir?',match:'Compara as palavras, uma a uma.',sorder:'Ouve a frase outra vez. Que palavra vem a seguir?',
+ prop:'Os nomes próprios são nomes de pessoas, de países ou de cidades. Começam com letra maiúscula.',com:'Os nomes comuns são nomes de coisas, de animais ou de pessoas em geral. Escrevem-se com letra minúscula.',
+ nsent:'A primeira palavra da frase também tem maiúscula, mas não é um nome próprio. Procura o nome de uma pessoa.'};
+const RES=['Perfeito! Acertaste tudo à primeira.','Muito bem! Acertaste quase tudo à primeira.','Chegaste ao fim! Joga outra vez para ganhares mais estrelas.'];
+
+/* ================= 1. vogais ================= */
+const V=['a','e','i','o','u'];
+const VSTART={a:['abelha','árvore','aranha','avião','anjo','águia','abóbora'],e:['elefante','erva','estrela','escola'],i:['iguana','ilha','igreja','íman'],o:['ovelha','ovo','olho','óculos'],u:['uvas','urso','unicórnio','unha']};
+const VFILL='pato:1 gato:1 rato:1 sapo:1 casa:1 vaca:1 dado:1 bola:1 sol:1 fogo:1 lobo:1 bolo:1 mota:1 bota:1 ovo:0 dedo:1 mel:1 pera:1 gelo:1 livro:1 fita:1 sino:1 tigre:1 pizza:1 ilha:0 lua:1 luva:1 sumo:1 lupa:1 nuvem:1 muro:1 uvas:0 tubarão:1'.split(' ').map(x=>x.split(':'));
+const vopts=c=>V.map(v=>({h:`<span class="${sty()}">${v}</span>`,ok:v===c}));
+function multiQ(l,pool){const forms=shuffle([[l,'prt'],[l.toUpperCase(),'prt'],[l,'cur'],[l.toUpperCase(),'cur']]).slice(0,rnd(3,4));
+ const tiles=forms.map(f=>({h:f[0],c:f[1],ok:true}));const others=pool.filter(x=>x!==l);
+ while(tiles.length<8){const o=pick(others);tiles.push({h:Math.random()<.5?o:o.toUpperCase(),c:sty(),ok:false})}
+ return {type:'multi',t:`Toca em todas as letras <b class="hl">${l}</b>.`,speak:[TL(l)],tiles:shuffle(tiles),hint:H.multi,hs:[H.multi]}}
+const G1=[
+ ()=>{const v=pick(V),w=pick(VSTART[v]);return {t:T.start,speak:[T.start,w],v:pic(w)+listen,o:vopts(v),cls:'five',hint:H.start,hs:[H.start,w]}},
+ ()=>{const [w,i]=pick(VFILL),k=+i;return {t:T.vfill,speak:[T.vfill,w],v:pic(w)+gap(w.slice(0,k),w.slice(k+1))+listen,o:vopts(w[k]),cls:'five',hint:H.vfill,hs:[H.vfill,w]}},
+ ()=>multiQ(pick(V),V),
+ ()=>{const v=pick(V),w=pick(VSTART[v]);return {t:T.start,speak:[T.start,w],v:pic(w)+listen,o:vopts(v),cls:'five',hint:H.start,hs:[H.start,w]}},
+];
+
+/* ================= 2. ditongos ================= */
+const DW={ai:['pai','caixa','papagaio','bailarina','praia'],au:['autocarro','astronauta','cacau','bacalhau','pau'],ei:['rei','meias','cadeira','leite','peixe','queijo','teia','torneira'],eu:['euro','museu'],
+ oi:['boi','oito','noite','dois','comboio','biscoito'],ou:['ouro','roupa','couve','touro','ouriço','tesouro','louça'],iu:['fugiu','sorriu','dormiu','partiu','abriu','viu'],ui:['ruivo','cuidado','uivo','azuis'],
+ 'ão':['mão','pão','limão','leão','cão','balão','coração','melão','tubarão','avião'],'ãe':['mãe','cães','pães'],'õe':['balões','botões','limões','leões','corações','aviões','calções']};
+const DK=Object.keys(DW),DP={iu:['ui'],ui:['iu'],oi:['ou'],ou:['oi'],ai:['au'],au:['ai'],ei:['eu'],eu:['ei'],'ão':['ãe','õe'],'ãe':['ão','õe'],'õe':['ão','ãe']};
+function dopts(d){const s=uniq([d,...DP[d],...shuffle(DK)]).slice(0,4);return shuffle(s).map(x=>({h:`<span class="${sty()}">${x}</span>`,ok:x===d}))}
+const G2=[
+ ()=>{const d=pick(DK),w=pick(DW[d]),k=w.indexOf(d);return {t:T.dfill,speak:[T.dfill,w],v:pic(w)+gap(w.slice(0,k),w.slice(k+d.length))+listen,o:dopts(d),hint:H.dit,hs:[H.dit,w]}},
+ ()=>{const d=pick(DK),w=pick(DW[d]);return {t:T.dhear,speak:[T.dhear,w],v:pic(w)+listen,o:dopts(d),hint:H.dit,hs:[H.dit,w]}},
+ ()=>{const d=pick(DK),w=pick(DW[d]),others=shuffle(DK.filter(x=>x!==d).flatMap(x=>DW[x]).filter(x=>!x.includes(d))).slice(0,2);
+   return {t:T.dpick,speak:[T.dpick],v:`<div class="bigd ${sty()}">${d}</div>`,o:shuffle([w,...others]).map(x=>({h:`${pic(x,'sm')}<span class="txt prt">${x}</span>`,ok:x===w})),cls:'one row',hint:H.dpick,hs:[H.dpick]}},
+ ()=>{const d=pick(DK),w=pick(DW[d]),k=w.indexOf(d);return {t:T.dfill,speak:[T.dfill,w],v:pic(w)+gap(w.slice(0,k),w.slice(k+d.length))+listen,o:dopts(d),hint:H.dit,hs:[H.dit,w]}},
+];
+
+/* ================= 3. consoantes p, t, d ================= */
+const CSTART='pato pera piano pote pudim palhaço peru pipocas pomada panda pizza polvo porta peixe pinguim tapete taça telefone tigre tijolo tomate tubarão tartaruga tambor tesoura televisão telemóvel touro dado data dedo dia diamante doce duende duche dente dinossauro dois dez dinheiro'.split(' ');
+const isCV=s=>s.length===2&&'ptd'.includes(s[0])&&V.includes(s[1]);
+const SYL1=CSTART.filter(w=>isCV(WD[w].syl[0]));
+const CFILL='sapato tapete tomate batata pato pote dado dedo data pudim pipocas pomada apito tubarão tijolo gelado salada cidade bota gato rato mota telefone diamante duende piano pera peru tigre doce papa pata'.split(' ');
+function sopts(s){const a=Math.random()<.5?shuffle(uniq([s,...shuffle(V.map(v=>s[0]+v))]).slice(0,4)):['p','t','d'].map(c=>c+s[1]);const c=sty();return a.map(x=>({h:`<span class="${c}">${x}</span>`,ok:x===s}))}
+const G3=[
+ ()=>{const w=pick(CSTART);return {t:T.start,speak:[T.start,w],v:pic(w)+listen,o:['p','t','d'].map(x=>({h:`<span class="${sty()}">${x}</span>`,ok:x===w[0]})),cls:'three',hint:H.start,hs:[H.start,w]}},
+ ()=>{const w=pick(SYL1),s=WD[w].syl[0],o=sopts(s);return {t:T.syl1,speak:[T.syl1,w],v:pic(w)+listen,o,cls:o.length===3?'three':'',hint:H.syl1,hs:[H.syl1,w]}},
+ ()=>{const w=pick(CFILL),sy=WD[w].syl,i=pick(sy.map((s,k)=>isCV(s)?k:-1).filter(k=>k>=0)),o=sopts(sy[i]);
+   return {t:T.sfill,speak:[T.sfill,w],v:pic(w)+gap(sy.slice(0,i).join(''),sy.slice(i+1).join(''))+listen,o,cls:o.length===3?'three':'',hint:H.sfill,hs:[H.sfill,w]}},
+ ()=>multiQ(pick(['p','t','d']),['p','t','d','b','q','l','f','g']),
+ ()=>{const w=pick(CFILL),sy=WD[w].syl,i=pick(sy.map((s,k)=>isCV(s)?k:-1).filter(k=>k>=0)),o=sopts(sy[i]);
+   return {t:T.sfill,speak:[T.sfill,w],v:pic(w)+gap(sy.slice(0,i).join(''),sy.slice(i+1).join(''))+listen,o,cls:o.length===3?'three':'',hint:H.sfill,hs:[H.sfill,w]}},
+];
+
+/* ================= 4. sílabas ================= */
+const SCOUNT='pé pai mãe pão cão sol rei mão flor mar gato pato dado dedo casa bola leão ilha uvas dia tia teia oito pote lua tigre urso sapato tapete tomate cavalo iguana abelha ovelha batata banana galinha girafa macaco estrela tubarão apito pipocas elefante borboleta tartaruga bailarina telefone televisão telemóvel papagaio bicicleta dinossauro'.split(' ');
+const SDIV='sapato tapete tomate batata pato dado dedo pote apito data pata papa cavalo banana macaco girafa bota gato pomada tijolo gelado salada'.split(' ');
+const SBUILD='sapato tapete tomate batata apito pipocas cavalo banana macaco girafa galinha pomada tijolo gelado salada telefone borboleta tartaruga pato dado pote'.split(' ');
+function divAlts(sy){const L=sy.join(''),b=[];let c=0;sy.slice(0,-1).forEach(s=>{c+=s.length;b.push(c)});const out=new Set(),fmt=bs=>{let r='',p=0;bs.forEach(x=>{r+=L.slice(p,x)+'·';p=x});return r+L.slice(p)};
+ const ok=bs=>bs.every((x,i)=>x>0&&x<L.length&&(i===0||x>bs[i-1]));
+ b.forEach((x,i)=>[-1,1].forEach(d=>{const n=[...b];n[i]=x+d;if(ok(n))out.add(fmt(n))}));
+ if(b.length>1)b.forEach((x,i)=>out.add(fmt(b.filter((_,k)=>k!==i))));
+ for(let x=1;x<L.length;x++)if(!b.includes(x)){const n=[...b,x].sort((p,q)=>p-q);out.add(fmt(n))}
+ out.delete(fmt(b));return {good:fmt(b),bad:[...out]}}
+const G4=[
+ ()=>{const w=pick(SCOUNT),n=WD[w].syl.length;return {t:'Quantas sílabas tem a palavra?',speak:[T.count,w],v:pic(w)+listen,o:[1,2,3,4].map(k=>({h:`<span class="balls">${'<i></i>'.repeat(k)}</span>`,ok:k===n})),hint:H.count,hs:[H.count,w]}},
+ ()=>{const w=pick(SDIV),d=divAlts(WD[w].syl),c=sty();return {t:T.div,speak:[T.div,w],v:pic(w)+wordH(w,'prt')+listen,o:shuffle([{h:d.good,ok:true},...sample(d.bad,2).map(h=>({h,ok:false}))]).map(o=>({h:`<span class="txt ${c}">${o.h}</span>`,ok:o.ok})),cls:'one',hint:H.div,hs:[H.div,w]}},
+ ()=>{const w=pick(SBUILD),sy=WD[w].syl;return {type:'order',t:T.build,speak:[T.build,w],v:pic(w)+listen,pool:mix(sy),seq:sy,tc:sty(),hint:H.build,hs:[H.build,w]}},
+ ()=>{const w=pick(SCOUNT),n=WD[w].syl.length;return {t:'Quantas sílabas tem a palavra?',speak:[T.count,w],v:pic(w)+listen,o:[1,2,3,4].map(k=>({h:`<span class="balls">${'<i></i>'.repeat(k)}</span>`,ok:k===n})),hint:H.count,hs:[H.count,w]}},
+];
+
+/* ================= 5. ler palavras e frases ================= */
+const READ='pato pata pai pé pão pau pá pião papa tia tio teia tapete apito pote oito dado dedo dia data'.split(' ');
+const READX=[...READ,...'tatu teto tapa pipa papaia dueto ditado doido dedada papá totó apita deitado patito'.split(' ')];
+const LETT='tio tia pai pote teia pato dado dedo dia data pata pau apito tapete papa'.split(' ');
+const SENT=['É o pato.','É a tia e o tio.','É a pata e o pato.','É o pote, tia.','É o teu tapete.','É a tua tia e o teu pai.','É a pata e o patito.','É o oito e a teia.','É o teu apito, pai.','O tio Tó tapa o pote.','A tia põe o tapete.','É o pé e o pau.','O pai é o papá.','A Pepa papou a papaia.','É o pai e a pipa.','O Pepe papa pão.','É a pipa e o pião.','Eu papo o pão.','É a Pepa e o Pipo.','É o tatu e o apito.','O tio apita o apito.','O Tito tapa o pote.','A tia ata o totó.','É a teia e o teto.','O tapete é teu.','O dado é da tia.','O pai põe a data.','O pai põe o tapete.','É o apito do Tó.','É o dedo do tio.','É o dia do pai.','A tia dita o ditado.','O pai deu o dado.'];
+const SORD=SENT.filter(s=>{const n=s.split(' ').length;return n>=3&&n<=5});
+const NOUN=[['pato','o'],['pata','a'],['pote','o'],['teia','a'],['dado','o'],['dedo','o'],['tia','a'],['tio','o'],['pai','o'],['pão','o'],['pé','o'],['tapete','o'],['apito','o'],['pião','o']];
+const G5=[
+ ()=>{const w=pick(READ);return {t:T.wp,speak:[T.wp],v:wordH(w),o:shuffle([w,...sample(READ.filter(x=>x!==w),2)]).map(x=>({h:pic(x,'md'),ok:x===w})),cls:'three',hint:H.read,hs:[H.read]}},
+ ()=>{const w=pick(READ),c=sty();return {t:T.pw,speak:[T.pw],v:pic(w),o:shuffle([w,...nearest(w,READX,2)]).map(x=>({h:`<span class="txt ${c}">${x}</span>`,ok:x===w})),cls:'one',hint:H.read,hs:[H.read]}},
+ ()=>{const w=pick(READX),c=sty();return {t:T.dit,speak:[T.dit,w],v:listen,o:shuffle([w,...nearest(w,READX,2)]).map(x=>({h:`<span class="txt ${c}">${x}</span>`,ok:x===w})),cls:'one',hint:H.read,hs:[H.read,w]}},
+ ()=>{const w=pick(LETT),l=[...w];return {type:'order',t:T.letters,speak:[T.letters,w],v:pic(w)+listen,pool:mix(l),seq:l,tc:sty(),hint:H.letters,hs:[H.letters,w]}},
+ ()=>{const s=pick(SENT);return {t:T.match,speak:[T.match],v:`<div class="sent prt">${s}</div>`,o:shuffle([s,...nearest(s,SENT,2)]).map(x=>({h:`<span class="stxt cur">${x}</span>`,ok:x===s})),cls:'one',hint:H.match,hs:[H.match]}},
+ ()=>{const s=pick(SENT),c=sty();return {t:T.sdit,speak:[T.sdit,s],v:listen,o:shuffle([s,...nearest(s,SENT,2)]).map(x=>({h:`<span class="stxt ${c}">${x}</span>`,ok:x===s})),cls:'one',hint:H.read,hs:[H.read,s]}},
+ ()=>{const s=pick(SORD),w=s.split(' ');return {type:'order',t:T.sorder,speak:[T.sorder,s],v:listen,pool:mix(w),seq:w,tc:'prt',wide:true,hint:H.sorder,hs:[H.sorder,s]}},
+ ()=>{const [a,b,c]=sample(NOUN,3),two=(x,y)=>`<span class="pair">${pic(x[0],'md')}${pic(y[0],'md')}</span>`;
+   return {t:T.spic,speak:[T.spic],v:`<div class="sent ${sty()}">É ${a[1]} ${a[0]} e ${b[1]} ${b[0]}.</div>`,o:shuffle([{h:two(a,b),ok:true},{h:two(a,c),ok:false},{h:two(c,b),ok:false}]),cls:'one',hint:H.read,hs:[H.read]}},
+];
+
+/* ================= 6. nomes próprios e comuns ================= */
+const PROP=['Tito','Tó','Pepe','Pepa','Pipo','Diana','Diogo','Ivo','Inês','Isabel','Eva','André','Paulo','Pilar','Rui','Aida','Portugal','Itália','Índia','Angola','Polónia','Lisboa'];
+const COMM=['pato','tapete','pote','dado','dedo','tia','tio','pai','teia','apito','pião','menino','menina','gato','cão','bola','país','cidade','escola','mãe'];
+const SPELL=[['Tito','👦'],['Pepa','👧'],['Diana','👧'],['Diogo','👦'],['Ivo','👦'],['Eva','👧'],['Inês','👧'],['Rui','👦'],['Portugal','🇵🇹'],['Itália','🇮🇹'],['Angola','🇦🇴'],['Índia','🇮🇳'],['Polónia','🇵🇱']];
+const NSENT=[['O Tito tapa o pote.','Tito'],['O tio Tó tapa o pote.','Tó'],['A Pepa papou a papaia.','Pepa'],['O Pepe papa pão.','Pepe'],['É o apito do Tó.','Tó'],['A Diana tapa o pote.','Diana'],['O Diogo é o tio.','Diogo'],['É o dado da Eva.','Eva'],['O pai do Ivo apita.','Ivo'],['A tia da Inês dita o ditado.','Inês'],['É o tapete do Rui.','Rui']];
+const G6=[
+ ()=>{const p=pick(PROP),c=sty();return {t:T.prop,speak:[T.prop],o:shuffle([p,...sample(COMM,2)]).map(x=>({h:`<span class="txt ${c}">${x}</span>`,ok:x===p})),cls:'one',hint:H.prop,hs:[H.prop]}},
+ ()=>{const m=pick(COMM),c=sty();return {t:T.com,speak:[T.com],o:shuffle([m,...sample(PROP,2)]).map(x=>({h:`<span class="txt ${c}">${x}</span>`,ok:x===m})),cls:'one',hint:H.com,hs:[H.com]}},
+ ()=>{const isP=Math.random()<.5,w=pick(isP?PROP:COMM);return {t:T.cls,speak:[T.cls],v:wordH(w),o:[{h:'<span class="txt prt">nome próprio</span>',ok:isP},{h:'<span class="txt prt">nome comum</span>',ok:!isP}],cls:'one',hint:isP?H.prop:H.com,hs:[isP?H.prop:H.com]}},
+ ()=>{const [n,e]=pick(SPELL),c=sty();return {t:'Qual está bem escrito?',speak:[T.spell],v:`<span class="pic">${e}</span>`,o:shuffle([{h:n,ok:true},{h:n.toLowerCase(),ok:false}]).map(o=>({h:`<span class="txt ${c}">${o.h}</span>`,ok:o.ok})),cls:'one',hint:H.prop,hs:[H.prop]}},
+ ()=>{const [s,n]=pick(NSENT),c=sty();return {t:T.nsent,speak:[T.nsent],o:s.replace(/[.,]/g,'').split(' ').map(x=>({h:`<span class="${c}">${x}</span>`,ok:x===n})),cls:'words',hint:H.nsent,hs:[H.nsent]}},
+];
+
+const ISLANDS=[
+ {id:'vog',name:'Vogais',e:'🐝',stk:'🐝',gens:G1,n:6},
+ {id:'dit',name:'Ditongos',e:'🦁',stk:'🦁',gens:G2,n:6},
+ {id:'ptd',name:'Letras p, t, d',e:'🦆',stk:'🦆',gens:G3,n:6},
+ {id:'sil',name:'Sílabas',e:'👏',stk:'🐢',gens:G4,n:6},
+ {id:'ler',name:'Ler palavras e frases',e:'📖',stk:'🦉',gens:G5,n:8},
+ {id:'nom',name:'Nomes próprios e comuns',e:'👑',stk:'👑',gens:G6,n:6},
+];
+const FINAL={id:'final',name:'Desafio final',e:'🏆',gens:null,n:10};
+function makeRound(isl){if(isl.id==='final')return shuffle(ISLANDS.flatMap(i=>sample(uniq(i.gens),2))).slice(0,10).map(g=>g());
+  const gs=shuffle(uniq(isl.gens)),out=[];for(let i=0;i<isl.n;i++)out.push(gs[i%gs.length]());return shuffle(out)}
+
+/* ================= interface ================= */
+if(typeof document!=='undefined'){
+const AUD=window.AUD||{};
+const app=document.getElementById('app');const KEY='lagoa-letras-v1';
+let S={stars:{},sound:true,voice:true};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let G=null,ac=null;
+
+/* ---- som ---- */
+function ctx(){if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new (window.AudioContext||window.webkitAudioContext)()}return ac}
+function unlock(){try{const c=ctx();if(c.state!=='running')c.resume();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
+['pointerdown','touchend','click'].forEach(e=>document.addEventListener(e,unlock,true));
+function tone(f,t,d,type='sine',v=.25){if(!S.sound)return;try{const c=ctx();const go=()=>{try{const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+t+.01;o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}};
+  c.state==='running'?go():c.resume().then(go).catch(()=>{})}catch(e){}}
+const sfx={tap:()=>tone(520,0,.08,'triangle',.12),ok:()=>{tone(660,0,.14,'triangle');tone(880,.1,.14,'triangle');tone(1320,.2,.25,'triangle')},
+  bad:()=>{tone(220,0,.18,'sine',.2);tone(180,.12,.22,'sine',.18)},step:()=>tone(740,0,.1,'triangle',.15),
+  win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.22))};
+
+/* ---- voz gravada (MP3), com alternativas ---- */
+const bufs={};let token=0,curSrc=null,curEl=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function load(t){const f=AUD[t];if(!f)return Promise.resolve(null);if(bufs[t])return bufs[t];
+  return bufs[t]=fetch('portugues10Dez/audio/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>ctx().decodeAudioData(b,res,rej))).catch(()=>null)}
+function stopVoice(){token++;try{if(curSrc){curSrc.onended=null;curSrc.stop()}}catch(e){}curSrc=null;try{if(curEl){curEl.pause()}}catch(e){}curEl=null;try{speechSynthesis.cancel()}catch(e){}}
+function playBuf(b){return new Promise(res=>{try{const c=ctx(),s=c.createBufferSource(),g=c.createGain();g.gain.value=1.6;s.buffer=b;s.connect(g);g.connect(c.destination);curSrc=s;s.onended=res;const go=()=>{try{s.start(0)}catch(e){res()}};c.state==='running'?go():c.resume().then(go).catch(res);setTimeout(res,(b.duration+1.5)*1000)}catch(e){res()}})}
+function playEl(f){return new Promise(res=>{try{const a=new Audio('portugues10Dez/audio/'+f+'.mp3');curEl=a;a.onended=res;a.onerror=res;const p=a.play();if(p&&p.catch)p.catch(res);setTimeout(res,9000)}catch(e){res()}})}
+function tts(t){return new Promise(res=>{try{if(!('speechSynthesis' in window))return res();const u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';const vs=speechSynthesis.getVoices();const v=vs.find(x=>/^pt[-_]PT/i.test(x.lang))||vs.find(x=>/^pt/i.test(x.lang));if(v)u.voice=v;u.rate=.85;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,8000)}catch(e){res()}})}
+async function say(parts,force){if(!S.voice&&!force)return;stopVoice();const my=token;parts.forEach(load);await sleep(60);
+  for(const t of parts){if(my!==token)return;const b=await load(t);if(my!==token)return;if(b)await playBuf(b);else if(AUD[t])await playEl(AUD[t]);else await tts(t);if(my!==token)return;await sleep(260)}}
+try{speechSynthesis.getVoices()}catch(e){}
+
+const starsHtml=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('');
+function home(){G=null;stopVoice();
+  const tot=ISLANDS.reduce((s,i)=>s+(S.stars[i.id]||0),0)+(S.stars.final||0),done=ISLANDS.every(i=>S.stars[i.id]);
+  app.innerHTML=`<header class="top"><span class="frog" aria-hidden="true">🐸</span><h1>Lagoa das Letras</h1><p>Salta de nenúfar em nenúfar e ganha estrelas.</p>
+   <div class="count">⭐ ${tot} de 21 estrelas</div></header>
+   ${done?'<div class="trophy">🏆 Passaste por todos os nenúfares. Estás a postos para o teste!</div>':''}
+   <nav class="pond">${ISLANDS.map((i,k)=>`<button class="pad" data-act="play" data-k="${k}"><span class="e" aria-hidden="true">${i.e}</span><span class="n">${i.name}</span><span class="s" aria-label="${S.stars[i.id]||0} estrelas">${starsHtml(S.stars[i.id]||0)}</span></button>`).join('')}
+   <button class="pad final" data-act="play" data-k="9"><span class="e" aria-hidden="true">🏆</span><span class="n">Desafio final</span><span class="s">${starsHtml(S.stars.final||0)}</span></button></nav>
+   <section class="album"><h2>Os teus autocolantes</h2><div class="stks six">${ISLANDS.map(i=>`<span class="${S.stars[i.id]?'on':''}">${S.stars[i.id]?i.stk:'?'}</span>`).join('')}</div></section>
+   <div class="tools"><button class="tool ${S.sound?'':'off'}" data-act="sound">${S.sound?'🔔 Som ligado':'🔕 Som desligado'}</button><button class="tool ${S.voice?'':'off'}" data-act="voice">${S.voice?'🗣️ Voz ligada':'🤐 Voz desligada'}</button><button class="tool" data-act="reset">↺ Recomeçar tudo</button></div>`;
+  window.scrollTo(0,0)}
+
+function start(k){const isl=k===9?FINAL:ISLANDS[k];G={isl,k,qs:makeRound(isl),i:0,res:[],first:true,lock:false,ord:0,left:0};renderQ()}
+function renderQ(){const q=G.qs[G.i];G.first=true;G.lock=false;G.ord=0;let ans;
+  if(q.type==='order'){ans=`<div class="card slotc"><div class="slots ${q.wide?'wide':''} ${q.tc}" id="slots">${q.seq.map((_,i)=>`<b class="${i===0?'n':''}"></b>`).join('')}</div></div>
+    <div class="opts tiles ${q.wide?'wide':''}" id="ans">${q.pool.map(v=>`<button class="opt ${q.tc}" data-act="ord" data-v="${v}">${v}</button>`).join('')}</div>`}
+  else if(q.type==='multi'){G.left=q.tiles.filter(x=>x.ok).length;ans=`<div class="opts tiles four" id="ans">${q.tiles.map((o,i)=>`<button class="opt ${o.c}" data-act="multi" data-i="${i}">${o.h}</button>`).join('')}</div>`}
+  else ans=`<div class="opts ${q.cls||''}" id="ans">${q.o.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}">${o.h}</button>`).join('')}</div>`;
+  app.innerHTML=`<header class="bar"><button class="ic" data-act="home" aria-label="Voltar à lagoa">←</button><div class="dots">${G.qs.map((_,k)=>`<i class="${k<G.i?(G.res[k]?'ok':'meh'):k===G.i?'cur':''}"></i>`).join('')}</div><button class="ic" data-act="say" aria-label="Ouvir a pergunta">🔊</button></header>
+   <main class="card q"><h2>${q.t}</h2>${q.v?`<div class="vis">${q.v}</div>`:''}<p class="hint" id="hint" hidden></p></main>${ans}<div class="toast" id="toast" aria-live="polite"></div>`;
+  window.scrollTo(0,0);say(q.speak);const nx=G.qs[G.i+1];if(nx)nx.speak.forEach(load);q.hs.forEach(load)}
+function hint(q){const h=document.getElementById('hint');h.textContent='💡 '+q.hint;h.hidden=false;say(q.hs)}
+const PRAISE=['Boa!','Muito bem!','Fantástico!','Certíssimo!','Espetáculo!','Uau!'];
+function right(){G.lock=true;G.res[G.i]=G.first;stopVoice();sfx.ok();const t=document.getElementById('toast');t.textContent=pick(PRAISE);t.classList.add('show');burst(8);setTimeout(()=>{if(!G)return;G.i++;G.i<G.qs.length?renderQ():finish()},1150)}
+function finish(){const n=G.qs.length,c=G.res.filter(Boolean).length,st=c===n?3:c>=Math.ceil(n*.65)?2:1,id=G.isl.id,first=!S.stars[id];
+  S.stars[id]=Math.max(S.stars[id]||0,st);save();sfx.win();burst(36);const msg=RES[3-st];
+  app.innerHTML=`<div class="res"><div class="stars">${starsHtml(st)}</div><h2>${G.isl.name}</h2><p>${msg}</p><p>${c} de ${n} à primeira</p>
+   ${G.isl.stk?`<div class="stk">${G.isl.stk}</div><p>${first?'Ganhaste um autocolante novo!':'O teu autocolante'}</p>`:'<div class="stk">🏆</div>'}
+   <button class="cta" data-act="home">Voltar à lagoa</button><button class="cta alt" data-act="play" data-k="${G.k}">Jogar outra vez</button></div>`;
+  setTimeout(()=>say([msg]),900);window.scrollTo(0,0)}
+function burst(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(['⭐','🌸','💚','✨','🎉']);s.style.left=rnd(2,94)+'vw';s.style.animationDuration=(1.4+Math.random()*1.4)+'s';s.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function wrong(b,q,keep){G.first=false;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');if(keep)setTimeout(()=>b.classList.remove('bad'),450);else b.disabled=true;sfx.bad();hint(q)}
+
+app.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='play'){sfx.tap();start(+b.dataset.k)}
+  else if(a==='home'){sfx.tap();home()}
+  else if(a==='say'){const q=G&&G.qs[G.i];if(q)say(q.speak,true)}
+  else if(a==='sound'){S.sound=!S.sound;save();home();sfx.tap()}
+  else if(a==='voice'){S.voice=!S.voice;save();home()}
+  else if(a==='reset'){if(b.dataset.sure){S.stars={};save();home()}else{b.dataset.sure=1;b.textContent='Tocar outra vez para apagar as estrelas'}}
+  else if(a==='opt'){if(!G||G.lock)return;const q=G.qs[G.i],o=q.o[+b.dataset.i];
+    if(o.ok){b.classList.add('good');right()}else wrong(b,q)}
+  else if(a==='multi'){if(!G||G.lock||b.classList.contains('good'))return;const q=G.qs[G.i],o=q.tiles[+b.dataset.i];
+    if(o.ok){b.classList.add('good');G.left--;if(G.left===0)right();else sfx.step()}else wrong(b,q)}
+  else if(a==='ord'){if(!G||G.lock)return;const q=G.qs[G.i],v=b.dataset.v;
+    if(v===q.seq[G.ord]){const sl=document.querySelectorAll('#slots b');sl[G.ord].textContent=v;sl[G.ord].className='f';b.style.visibility='hidden';b.disabled=true;G.ord++;
+      if(G.ord===q.seq.length)right();else{sl[G.ord].className='n';sfx.step()}}
+    else wrong(b,q,true)}
+});
+window.__dbg={set:(k,g)=>{const f=ISLANDS[k].gens[g];if(!f)return false;G={isl:ISLANDS[k],k,qs:[f(),f()],i:0,res:[],first:true,lock:false,ord:0,left:0};renderQ();return true},cur:()=>G&&G.qs[G.i]};
+home();
+}
+if(typeof module!=='undefined')module.exports={ISLANDS,FINAL,makeRound,WD,T,H,RES,LN,TL,SENT,READX};
+
+</script>
+</body>
+</html>
